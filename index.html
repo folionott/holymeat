@@ -1,2108 +1,384 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СВЯТОЕ МЯСО — 6 дней</title>
-  <style>
-    :root {
-      --bg: #070608;
-      --surface: #100e14;
-      --surface-2: #16131c;
-      --bone: #efeae0;
-      --muted: #9f97a6;
-      --crimson: #c91834;
-      --crimson-bright: #ff2749;
-      --crimson-glow: rgba(201, 24, 52, 0.35);
-      --border: #342c40;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--bone);
-      font-family: "Courier New", Courier, monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-      overflow-x: hidden;
-    }
-
-    .shell {
-      width: 100%;
-      max-width: 1100px;
-      min-height: 670px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      box-shadow: 0 0 70px rgba(0, 0, 0, 0.95), inset 0 0 36px rgba(0, 0, 0, 0.7);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .screen {
-      display: none;
-      width: 100%;
-      min-height: 670px;
-      position: relative;
-    }
-
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ==================== ГЛАВНОЕ МЕНЮ ==================== */
-    .title-screen {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(175, 18, 42, 0.26), transparent 62%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 2px,
-          transparent 2px,
-          transparent 14px
-        ),
-        linear-gradient(180deg, #170b0d 0%, #09080c 55%, #120709 100%);
-      justify-content: space-between;
-      padding: 18px 20px 14px;
-    }
-
-    .menu-header {
-      text-align: center;
-      z-index: 5;
-      margin-top: 4px;
-    }
-
-    .game-logo {
-      margin: 0;
-      font-size: clamp(32px, 5.5vw, 56px);
-      font-weight: 900;
-      letter-spacing: 6px;
-      color: var(--crimson);
-      text-shadow:
-        0 2px 0 #3b050e,
-        0 0 20px rgba(201, 24, 52, 0.6),
-        3px 3px 0 #050406;
-      transform: skewX(-4deg) rotate(-1deg);
-    }
-
-    .game-sub {
-      margin-top: 4px;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--muted);
-    }
-
-    .menu-stage {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: end;
-      gap: 10px;
-      position: relative;
-      z-index: 4;
-    }
-
-    .menu-char {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .menu-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      align-self: center;
-      gap: 14px;
-      position: relative;
-      padding: 12px 0;
-    }
-
-    .shrine-pillar {
-      position: absolute;
-      width: 132px;
-      height: 295px;
-      background: linear-gradient(180deg, #191520 0%, #070609 100%);
-      border: 2px solid #2d2538;
-      clip-path: polygon(22% 0%, 78% 0%, 100% 24%, 92% 100%, 8% 100%, 0% 24%);
-      opacity: 0.75;
-      z-index: 1;
-    }
-
-    .shrine-window {
-      position: absolute;
-      top: 72px;
-      width: 54px;
-      height: 68px;
-      border: 2px solid #524861;
-      background: rgba(201, 24, 52, 0.1);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      z-index: 2;
-    }
-
-    .shrine-window div {
-      border: 1px solid rgba(239, 234, 224, 0.25);
-    }
-
-    .menu-box {
-      position: relative;
-      z-index: 5;
-      width: 232px;
-      background: rgba(13, 11, 17, 0.93);
-      border: 2px solid #6f657d;
-      box-shadow: 0 0 28px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(239, 234, 224, 0.14);
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .menu-item {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--bone);
-      font-family: inherit;
-      font-size: 16px;
-      padding: 8px 12px;
-      text-align: center;
-      cursor: pointer;
-      letter-spacing: 1px;
-      transition: all 0.14s ease;
-    }
-
-    .menu-item:hover:not(:disabled) {
-      background: rgba(88, 126, 122, 0.34);
-      border-color: rgba(182, 224, 218, 0.45);
-      color: #ffffff;
-      transform: scale(1.03);
-    }
-
-    .menu-item:disabled {
-      color: #5d5666;
-      cursor: not-allowed;
-    }
-
-    .menu-footer {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      z-index: 5;
-      padding-top: 6px;
-    }
-
-    @keyframes breathe {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50% { transform: translateY(-4px) scaleY(1.012); }
-    }
-
-    @keyframes twitch {
-      0%, 92%, 100% { transform: translate(0, 0) rotate(0deg); }
-      94% { transform: translate(-1.5px, 1px) rotate(-0.45deg); }
-      96% { transform: translate(1.5px, -1px) rotate(0.45deg); }
-      98% { transform: translate(0, 1px) rotate(0deg); }
-    }
-
-    .char-anim {
-      transform-origin: bottom center;
-      animation: breathe 3.4s ease-in-out infinite, twitch 6.2s infinite;
-    }
-
-    .char-anim.alt {
-      animation-delay: -1.5s, -2.6s;
-    }
-
-    /* ==================== ИГРОВОЙ ЭКРАН ==================== */
-    .hud {
-      display: grid;
-      grid-template-columns: 1.35fr auto 1.25fr;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: #0b0a0e;
-      border-bottom: 2px solid var(--border);
-      font-size: 12px;
-    }
-
-    .hud-brand {
-      text-align: center;
-      font-weight: bold;
-      letter-spacing: 3px;
-      color: var(--crimson);
-      cursor: pointer;
-    }
-
-    .meters {
-      display: flex;
-      gap: 12px;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-    }
-
-    .meter-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .bar {
-      width: 72px;
-      height: 10px;
-      background: #1b1822;
-      border: 1px solid #3e364c;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .sus-fill { background: var(--crimson); }
-    .bond-fill { background: var(--bone); }
-
-    .play-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 210px 1fr 210px;
-      min-height: 350px;
-    }
-
-    .side-panel {
-      background: #0c0b10;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      border-right: 1px solid var(--border);
-    }
-
-    .side-panel.right {
-      border-right: none;
-      border-left: 1px solid var(--border);
-    }
-
-    .portrait-card {
-      width: 184px;
-      height: 238px;
-      background: #121018;
-      border: 1px solid #332c3f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .portrait-card.speaking {
-      border-color: var(--crimson);
-      box-shadow: 0 0 22px var(--crimson-glow);
-    }
-
-    .mood-badge {
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .speaker-label {
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: var(--muted);
-    }
-
-    .speaker-label.speaking {
-      color: var(--crimson-bright);
-      font-weight: bold;
-    }
-
-    .map-col {
-      display: flex;
-      flex-direction: column;
-      background: #09080c;
-    }
-
-    canvas#mapCanvas {
-      width: 100%;
-      height: 330px;
-      display: block;
-      cursor: pointer;
-    }
-
-    .map-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      background: #0d0c12;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      flex-wrap: wrap;
-    }
-
-    button.small-btn {
-      background: #16141d;
-      color: var(--bone);
-      border: 1px solid #383247;
-      padding: 4px 9px;
-      font-family: inherit;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    button.small-btn:hover {
-      border-color: var(--crimson);
-      background: rgba(201, 24, 52, 0.22);
-    }
-
-    /* ==================== КОМИКС-ДИАЛОГ ==================== */
-    .comic-panel {
-      background:
-        linear-gradient(180deg, #17141d 0%, #110f16 100%);
-      border-top: 2px solid var(--border);
-      padding: 14px 18px 18px;
-      position: relative;
-    }
-
-    .comic-panel::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
-      opacity: 0.55;
-    }
-
-    .phase-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--crimson);
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .who-spoke {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      background: rgba(201, 24, 52, 0.16);
-      border-left: 3px solid var(--crimson);
-      color: var(--bone);
-      margin-bottom: 8px;
-    }
-
-    .speech {
-      font-size: 14px;
-      line-height: 1.58;
-      color: #ede8df;
-      min-height: 64px;
-      margin-bottom: 12px;
-      padding-left: 10px;
-      border-left: 1px solid rgba(239, 234, 224, 0.14);
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    button.opt-btn {
-      text-align: left;
-      background: #100e15;
-      color: var(--bone);
-      border: 1px solid #393248;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.4;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    button.opt-btn:hover:not(:disabled) {
-      border-color: var(--crimson);
-      background: rgba(201, 24, 52, 0.24);
-      padding-left: 18px;
-    }
-
-    button.opt-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* ==================== КУХНЯ И МОДАЛКИ ==================== */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 4, 7, 0.93);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 40;
-    }
-
-    .overlay.hidden {
-      display: none;
-    }
-
-    .box {
-      width: 100%;
-      max-width: 700px;
-      background: var(--surface);
-      border: 2px solid var(--crimson);
-      padding: 20px;
-      box-shadow: 0 0 44px rgba(0, 0, 0, 0.92);
-    }
-
-    .box h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      letter-spacing: 2px;
-    }
-
-    .box h2 span {
-      color: var(--crimson);
-    }
-
-    .box p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: #ddd8ce;
-      margin: 6px 0;
-    }
-
-    .kitchen-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0d0c11;
-      border: 1px solid #322c3d;
-      padding: 8px 12px;
-      margin: 10px 0;
-      font-size: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .kitchen-stations {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .station-card {
-      background: #15131c;
-      border: 1px solid #383246;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .station-card.active-station {
-      border-color: var(--crimson);
-      box-shadow: inset 0 0 14px rgba(201, 24, 52, 0.16);
-    }
-
-    .station-title {
-      font-size: 12px;
-      font-weight: bold;
-      color: var(--bone);
-      letter-spacing: 1px;
-    }
-
-    .station-desc {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .timing-track {
-      width: 100%;
-      height: 16px;
-      background: #0c0b10;
-      border: 1px solid #484058;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .timing-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 36%;
-      width: 28%;
-      background: rgba(201, 24, 52, 0.38);
-      border-left: 1px solid var(--crimson);
-      border-right: 1px solid var(--crimson);
-    }
-
-    .timing-cursor {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--bone);
-      left: 0%;
-    }
-
-    .spice-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .spice-btn {
-      flex: 1;
-      background: #100e15;
-      color: var(--bone);
-      border: 1px solid #3a3448;
-      padding: 6px 4px;
-      font-family: inherit;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .spice-btn:hover,
-    .spice-btn.selected {
-      border-color: var(--crimson);
-      background: rgba(201, 24, 52, 0.25);
-    }
-
-    .sound-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 12px 0;
-      font-size: 13px;
-    }
-
-    input[type="range"] {
-      accent-color: var(--crimson);
-      width: 170px;
-    }
-
-    @media (max-width: 840px) {
-      .menu-stage {
-        grid-template-columns: 1fr;
-        align-items: center;
-      }
-      .menu-char {
-        display: none;
-      }
-      .play-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .map-col {
-        grid-column: 1 / -1;
-        order: -1;
-      }
-      .hud {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .meters {
-        justify-content: center;
-      }
-      .kitchen-stations {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <!-- ==================== ЭКРАН 1: ГЛАВНОЕ МЕНЮ ==================== -->
-    <section class="screen title-screen active" id="titleScreen">
-      <div class="menu-header">
-        <h1 class="game-logo">СВЯТОЕ МЯСО</h1>
-        <div class="game-sub">ОБЩИНА «СВЕТ ИСТИНЫ» · 6 ДНЕЙ НА КУХНЕ</div>
-      </div>
-
-      <div class="menu-stage">
-        <div class="menu-char" id="menuCainSlot"></div>
-
-        <div class="menu-center">
-          <div class="shrine-pillar"></div>
-          <div class="shrine-window">
-            <div></div><div></div><div></div><div></div>
-          </div>
-
-          <div class="menu-box">
-            <button class="menu-item" id="menuNewGame">Новая игра</button>
-            <button class="menu-item" id="menuContinue" disabled>Продолжить</button>
-            <button class="menu-item" id="menuAudio">Музыка и звук</button>
-            <button class="menu-item" id="menuAbout">О проекте</button>
-            <button class="menu-item" id="menuWarning">Предупреждение</button>
-          </div>
-        </div>
-
-        <div class="menu-char" id="menuMartaSlot"></div>
-      </div>
-
-      <div class="menu-footer">
-        WASD / Стрелки / Клик по сцене · E — осмотр · Двери связывают Каморку, Трапезную, Кухню и Погреб
-      </div>
-    </section>
-
-    <!-- ==================== ЭКРАН 2: ИГРА ==================== -->
-    <section class="screen" id="gameScreen">
-      <div class="hud">
-        <div id="hudStatus">ПРОЛОГ · КАМОРКА</div>
-        <div class="hud-brand" id="backToMenuBtn" title="В главное меню">СВЯТОЕ МЯСО</div>
-        <div class="meters">
-          <div class="meter-box">
-            <span>ПОДОЗРЕНИЕ</span>
-            <div class="bar"><div class="bar-fill sus-fill" id="susBar"></div></div>
-          </div>
-          <div class="meter-box">
-            <span>СВЯЗЬ</span>
-            <div class="bar"><div class="bar-fill bond-fill" id="bondBar"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="play-grid">
-        <div class="side-panel">
-          <div class="portrait-card speaking" id="gameMartaCard"></div>
-          <div class="mood-badge" id="martaMoodLabel">притворная кротость</div>
-          <div class="speaker-label speaking" id="gameMartaLabel">МАРТА</div>
-        </div>
-
-        <div class="map-col">
-          <canvas id="mapCanvas" width="600" height="330"></canvas>
-          <div class="map-controls">
-            <span id="roomPrompt" style="color: var(--bone);">Подойди к двери в сцене, чтобы перейти в другую комнату</span>
-            <div style="display:flex; gap:6px;">
-              <button class="small-btn" id="inspectBtn">Осмотреть [E]</button>
-              <button class="small-btn" id="quickAudioBtn">Звук: ВКЛ</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="side-panel right">
-          <div class="portrait-card" id="gameCainCard"></div>
-          <div class="mood-badge" id="cainMoodLabel">паранойя</div>
-          <div class="speaker-label" id="gameCainLabel">КАИН</div>
-        </div>
-      </div>
-
-      <div class="comic-panel">
-        <div class="phase-row">
-          <span id="phaseTitle">ПРОЛОГ — ВЕЛИКИЙ ПОСТ</span>
-          <span id="objectiveTag">ЦЕЛЬ: ПРОБРАТЬСЯ НА КУХНЮ ЧЕРЕЗ ДВЕРИ</span>
-        </div>
-        <div class="who-spoke" id="whoSpoke">Каин</div>
-        <div class="speech" id="speechText"></div>
-        <div class="options" id="optionsBox"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== РЕЖИМ ГОТОВКИ ==================== -->
-  <div class="overlay hidden" id="cookOverlay">
-    <div class="box">
-      <h2>НОЧНАЯ КУХНЯ // <span>СМЕНА ПОВАРОВ</span></h2>
-      <div class="kitchen-hud">
-        <span id="orderText">ЗАКАЗ: Пряная вырезка для Старейшины</span>
-        <span id="victimNoteText" style="color: var(--muted);">Источник: ночной запас</span>
-        <span id="cookTimerText" style="color: var(--crimson); font-weight: bold;">ВРЕМЯ: 35с</span>
-      </div>
-
-      <div class="kitchen-stations">
-        <div class="station-card active-station" id="stCut">
-          <div>
-            <div class="station-title">1. РАЗДЕЛКА</div>
-            <div class="station-desc">Останови нож в красной зоне (2 точных реза), чтобы не оставить лишних следов.</div>
-          </div>
-          <div class="timing-track">
-            <div class="timing-zone"></div>
-            <div class="timing-cursor" id="cutCursor"></div>
-          </div>
-          <div style="font-size:11px; color:var(--bone);" id="cutScoreText">Резы: 0 / 2</div>
-          <button class="small-btn" id="btnCutAction">Ударить ножом</button>
-        </div>
-
-        <div class="station-card" id="stCook">
-          <div>
-            <div class="station-title">2. ПЛИТА И СПЕЦИИ</div>
-            <div class="station-desc" id="spiceReqText">Подбери специю и доведи прожарку до 70–90%.</div>
-          </div>
-          <div class="spice-row" id="spiceRow">
-            <button class="spice-btn" data-spice="Перец и полынь">Перец</button>
-            <button class="spice-btn" data-spice="Красный соус">Соус</button>
-            <button class="spice-btn" data-spice="Травы и соль">Травы</button>
-          </div>
-          <div class="timing-track">
-            <div class="timing-zone" style="left:65%; width:25%;"></div>
-            <div class="timing-cursor" id="heatCursor" style="background:#ff2749;"></div>
-          </div>
-          <div style="font-size:11px; color:var(--bone);" id="heatText">Прожарка: 0% · Специя: нет</div>
-          <button class="small-btn" id="btnHeatToggle">Включить огонь</button>
-        </div>
-
-        <div class="station-card" id="stServe">
-          <div>
-            <div class="station-title">3. ПОДАЧА И УЛИКИ</div>
-            <div class="station-desc">Отправь блюдо в зал. Промахи и улики всплывут при проверке или ночью.</div>
-          </div>
-          <div style="font-size:11px; color:var(--muted);" id="serveSummary">Готовность: ждём разделку и плиту.</div>
-          <button class="opt-btn" id="btnServeDish" style="text-align:center;">Подать на стол</button>
-        </div>
-      </div>
-
-      <p id="cookStatusLine" style="color: var(--muted); min-height: 20px;"></p>
-    </div>
-  </div>
-
-  <!-- Модалки: звук, инфо, финал -->
-  <div class="overlay hidden" id="audioOverlay">
-    <div class="box">
-      <h2>МУЗЫКА И <span>ЗВУК</span></h2>
-      <p>Саундтрек адаптируется под пролог, дни в общине, тревогу и ночную кухню.</p>
-      <div class="sound-row">
-        <span>Громкость</span>
-        <input type="range" id="volSlider" min="0" max="100" value="45" />
-      </div>
-      <div class="sound-row">
-        <span>Состояние аудио</span>
-        <button class="small-btn" id="toggleMuteBtn">Включено</button>
-      </div>
-      <button class="opt-btn" id="closeAudioBtn">Закрыть</button>
-    </div>
-  </div>
-
-  <div class="overlay hidden" id="infoOverlay">
-    <div class="box">
-      <h2 id="infoTitle">ИНФО</h2>
-      <p id="infoBody"></p>
-      <button class="opt-btn" id="closeInfoBtn">Понятно</button>
-    </div>
-  </div>
-
-  <div class="overlay hidden" id="endOverlay">
-    <div class="box">
-      <h2 id="endTitle">ФИНАЛ</h2>
-      <p id="endBody"></p>
-      <button class="opt-btn" id="restartFromEndBtn">Начать 6-дневный цикл заново</button>
-    </div>
-  </div>
-
-  <script>
-    const MOOD_LABELS = {
-      sweet: "притворная кротость",
-      smirk: "циничная ухмылка",
-      cold: "холодный расчёт",
-      panic: "паранойя и взвод",
-      tired: "усталость"
-    };
-
-    function createCainSVG(mood = "panic", scaleClass = "") {
-      const mouthPath =
-        mood === "smirk"
-          ? "M66 105 Q82 110 95 99"
-          : mood === "cold"
-          ? "M70 106 L90 105"
-          : mood === "tired"
-          ? "M71 107 Q80 104 89 107"
-          : "M72 108 Q80 99 88 108";
-
-      const sweatDrop =
-        mood === "panic" || mood === "tired"
-          ? `<path d="M104 72 C108 79, 108 85, 104 88 C100 85, 100 79, 104 72 Z" fill="#c91834"/>`
-          : "";
-
-      return `
-        <svg class="char-anim ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
-          <path d="M22 228 L34 142 L136 142 L148 228 Z" fill="#e7e2d8" stroke="#080709" stroke-width="3"/>
-          <path d="M44 152 L126 152 L132 228 L38 228 Z" fill="#18151d" stroke="#080709" stroke-width="2.5"/>
-          <polygon points="78,144 92,144 96,214 85,224 74,214" fill="#c91834" stroke="#080709" stroke-width="2"/>
-          <rect x="70" y="114" width="30" height="32" fill="#dfd9ce" stroke="#080709" stroke-width="2.5"/>
-          <path d="M46 52 C46 24, 124 24, 124 52 C125 96, 108 124, 85 126 C62 124, 45 96, 46 52 Z" fill="#eae5db" stroke="#080709" stroke-width="3"/>
-          <path d="M36 62 C30 22, 62 10, 90 12 C124 15, 138 38, 130 74 L118 52 L104 82 L90 50 L70 86 L56 54 L42 84 Z" fill="#1b1820" stroke="#080709" stroke-width="2.5"/>
-          <ellipse cx="66" cy="80" rx="9" ry="5" fill="#080709"/>
-          <ellipse cx="104" cy="80" rx="9" ry="5" fill="#080709"/>
-          <circle cx="66" cy="80" r="2.3" fill="#c91834"/>
-          <circle cx="104" cy="80" r="2.3" fill="#c91834"/>
-          ${sweatDrop}
-          <path d="${mouthPath}" fill="none" stroke="#080709" stroke-width="3" stroke-linecap="round"/>
-          <path d="M56 98 L65 101" stroke="#c91834" stroke-width="2.2"/>
-        </svg>
-      `;
-    }
-
-    function createMarthaSVG(mood = "sweet", scaleClass = "alt") {
-      const mouthPath =
-        mood === "sweet"
-          ? "M71 103 Q85 109 96 101"
-          : mood === "cold"
-          ? "M70 105 L92 104"
-          : mood === "tired"
-          ? "M72 106 L90 105"
-          : "M67 104 Q82 111 96 98";
-
-      const blush =
-        mood === "sweet"
-          ? `<ellipse cx="62" cy="92" rx="6" ry="3" fill="#c91834" opacity="0.35"/>`
-          : `<circle cx="108" cy="98" r="4" fill="#c91834"/>`;
-
-      return `
-        <svg class="char-anim ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
-          <path d="M98 34 C146 28, 158 86, 140 152 C132 120, 126 82, 102 58 Z" fill="#efeae0" stroke="#080709" stroke-width="3"/>
-          <path d="M20 228 L34 142 L136 142 L150 228 Z" fill="#15131a" stroke="#efeae0" stroke-width="2.5"/>
-          <path d="M48 156 L122 156 L128 228 L42 228 Z" fill="#231f2b" stroke="#c91834" stroke-width="2"/>
-          <rect x="71" y="114" width="28" height="32" fill="#e8e3d8" stroke="#080709" stroke-width="2.5"/>
-          <path d="M46 50 C46 24, 124 24, 124 50 C125 94, 108 124, 85 126 C62 124, 45 94, 46 50 Z" fill="#f1ece2" stroke="#080709" stroke-width="3"/>
-          <path d="M44 52 C56 22, 114 22, 126 52 L116 84 L100 56 L86 88 L70 54 L52 86 Z" fill="#efeae0" stroke="#080709" stroke-width="2.5"/>
-          <rect x="52" y="72" width="26" height="14" fill="none" stroke="#c91834" stroke-width="2.3"/>
-          <rect x="92" y="72" width="26" height="14" fill="none" stroke="#c91834" stroke-width="2.3"/>
-          <line x1="78" y1="79" x2="92" y2="79" stroke="#c91834" stroke-width="2.3"/>
-          <circle cx="65" cy="79" r="3.4" fill="#080709"/>
-          <circle cx="105" cy="79" r="3.4" fill="#080709"/>
-          <path d="${mouthPath}" fill="none" stroke="#080709" stroke-width="3" stroke-linecap="round"/>
-          ${blush}
-        </svg>
-      `;
-    }
-
-    // ==================== ЗВУКОВОЙ ДВИЖОК ====================
-    const soundEngine = {
-      ctx: null,
-      masterGain: null,
-      volume: 0.45,
-      muted: false,
-      currentTheme: "menu",
-      beat: 0,
-
-      themes: {
-        menu:     { tempoMs: 420, notes: [110, 130.81, 146.83, 123.47, 110, 164.81, 146.83, 103.83], wave: "triangle" },
-        prologue: { tempoMs: 340, notes: [98.0, 116.54, 130.81, 123.47, 98.0, 146.83, 130.81, 92.5], wave: "sawtooth" },
-        day:      { tempoMs: 360, notes: [146.83, 174.61, 196.0, 164.81, 146.83, 130.81, 146.83, 110], wave: "sine" },
-        tense:    { tempoMs: 240, notes: [92.5, 98.0, 92.5, 138.59, 92.5, 87.31, 92.5, 130.81], wave: "sawtooth" },
-        kitchen:  { tempoMs: 290, notes: [130.81, 155.56, 174.61, 155.56, 123.47, 146.83, 164.81, 130.81], wave: "triangle" }
-      },
-
-      init() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-          this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = this.muted ? 0 : this.volume;
-          this.masterGain.connect(this.ctx.destination);
-          this.startLoop();
-        }
-        if (this.ctx.state === "suspended") this.ctx.resume();
-      },
-
-      setVolume(v) {
-        this.volume = v / 100;
-        if (this.masterGain && !this.muted) {
-          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
-        }
-      },
-
-      setMuted(m) {
-        this.muted = m;
-        if (this.masterGain) {
-          this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.04);
-        }
-      },
-
-      setTheme(name) {
-        if (this.themes[name]) this.currentTheme = name;
-      },
-
-      playFx(pitch = 520, type = "square", dur = 0.065) {
-        this.init();
-        if (!this.ctx || this.muted) return;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(pitch, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(80, pitch * 0.32), this.ctx.currentTime + dur);
-
-        gain.gain.setValueAtTime(0.13, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur + 0.01);
-
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start();
-        osc.stop(this.ctx.currentTime + dur + 0.02);
-      },
-
-      playNote(freq, wave, duration) {
-        if (!this.ctx || this.ctx.state !== "running" || this.muted) return;
-        const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const gain = this.ctx.createGain();
-
-        osc.type = wave;
-        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(this.currentTheme === "tense" ? 600 : 860, this.ctx.currentTime);
-
-        gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.13, this.ctx.currentTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterGain);
-
-        osc.start();
-        osc.stop(this.ctx.currentTime + duration + 0.02);
-      },
-
-      startLoop() {
-        const tick = () => {
-          const t = this.themes[this.currentTheme] || this.themes.menu;
-          const note = t.notes[this.beat % t.notes.length];
-          this.playNote(note, t.wave, (t.tempoMs / 1000) * 0.85);
-          this.beat += 1;
-          setTimeout(tick, t.tempoMs);
-        };
-        tick();
-      }
-    };
-
-    // ==================== СЦЕНЫ ЛОКАЦИЙ И ДВЕРИ ====================
-    const ROOM_MAP = {
-      cell: {
-        name: "КАМОРКА",
-        bg: "#100e14",
-        prop: { x: 84, y: 120, w: 136, h: 52, label: "Нары и щель у стены", info: "В щели под доской прячется заточка и окурок, затушенный в сердцах." },
-        doors: [
-          { x: 556, y: 142, w: 26, h: 76, to: "hall", spawnX: 64, spawnY: 180, label: "→ Трапезная" }
-        ]
-      },
-      hall: {
-        name: "ТРАПЕЗНАЯ",
-        bg: "#141118",
-        prop: { x: 205, y: 122, w: 190, h: 50, label: "Длинный стол «Света Истины»", info: "Белые скатерти, пустые миски поста — и тяжёлый запах жареного из-за кухни." },
-        doors: [
-          { x: 18, y: 142, w: 26, h: 76, to: "cell", spawnX: 512, spawnY: 180, label: "← Каморка" },
-          { x: 556, y: 142, w: 26, h: 76, to: "kitchen", spawnX: 64, spawnY: 180, label: "→ Кухня" }
-        ]
-      },
-      kitchen: {
-        name: "КУХНЯ",
-        bg: "#18141c",
-        prop: { x: 210, y: 110, w: 180, h: 54, label: "Разделочный стол и вытяжка", info: "Здесь дым от сигарет уходит в вытяжку, а тесак ждёт вечерней смены." },
-        doors: [
-          { x: 18, y: 142, w: 26, h: 76, to: "hall", spawnX: 512, spawnY: 180, label: "← Трапезная" },
-          { x: 260, y: 292, w: 80, h: 24, to: "cellar", spawnX: 300, spawnY: 72, label: "↓ Погреб" }
-        ]
-      },
-      cellar: {
-        name: "ПОГРЕБ",
-        bg: "#0d0b10",
-        prop: { x: 215, y: 162, w: 170, h: 52, label: "Холодный погреб с крюками", info: "Сырой камень, железные крюки и тень повара-инквизитора." },
-        doors: [
-          { x: 260, y: 18, w: 80, h: 24, to: "kitchen", spawnX: 300, spawnY: 252, label: "↑ Кухня" }
-        ]
-      }
-    };
-
-    // ==================== ПРОЛОГ ДО УБИЙСТВА ПОВАРА ====================
-    const PROLOGUE_STEPS = [
-      {
-        title: "ПРОЛОГ · АКТ I — ПОСТ НА ПУСТОЙ ПОХЛЁБКЕ",
-        objective: "ЦЕЛЬ: ПРОЙТИ ЧЕРЕЗ ДВЕРИ ИЗ КАМОРКИ НА КУХНЮ",
-        speaker: "Каин",
-        who: "cain",
-        martaMood: "sweet",
-        cainMood: "panic",
-        requireRoom: "kitchen",
-        text: "Третий день община «Свет Истины» сидит на травяном чае и водянистой похлёбке, а из-за кухонной двери каждую ночь тянет жареным. Если нас застукает повар-инквизитор — спустит с нас шкуру.",
-        choices: [
-          {
-            label: "«Хватит ныть, Каин. Через двери в трапезную и дальше на кухню — проверим, что они там жрут.»",
-            dSus: 0,
-            dBond: 8,
-            dApp: 4,
-            needRoomFirst: true,
-            afterLine: "Марта: *(ухмыляется, выдыхая дым в вытяжку)* «Святые» отцы явно не голодают. Пошли."
-          }
-        ]
-      },
-      {
-        title: "ПРОЛОГ · АКТ II — НОЧНАЯ РАЗДЕЛОЧНАЯ",
-        objective: "ЦЕЛЬ: СПУСТИТЬСЯ ЧЕРЕЗ НИЖНЮЮ ДВЕРЬ В ПОГРЕБ",
-        speaker: "Марта",
-        who: "marta",
-        martaMood: "smirk",
-        cainMood: "panic",
-        requireRoom: "cellar",
-        text: "На плите шипит жир, хотя скот здесь не резали с осени. Спустимся в погреб через нижнюю дверь — посмотрим, откуда берётся это «священное мясо».",
-        choices: [
-          {
-            label: "Толкнуть нижнюю дверь и спуститься в погреб",
-            dSus: 4,
-            dBond: 8,
-            dApp: 6,
-            needRoomFirst: true,
-            afterLine: "Каин: «Слышишь? Кто-то точит нож...»"
-          }
-        ]
-      },
-      {
-        title: "ПРОЛОГ · АКТ III — СТЫЧКА В ПОГРЕБЕ",
-        objective: "ЦЕЛЬ: ПЕРЕЖИТЬ ВСТРЕЧУ С ГЛАВНЫМ ПОВАРОМ",
-        speaker: "Главный Повар",
-        who: "cain",
-        martaMood: "cold",
-        cainMood: "panic",
-        text: "Дверь погреба глухо щёлкает за спиной. Здоровенный повар-инквизитор с тяжёлым тесаком разворачивается: «Послушники... Старейшины как раз просили свежую порцию к утру!»",
-        choices: [
-          {
-            label: "Швырнуть ему в лицо тяжёлую сковороду и сбить на железный крюк вместе с Каином",
-            dSus: 8,
-            dBond: 14,
-            dApp: 10,
-            afterLine: "Каин: «Боже... он не шевелится. Марта, мы его убили! Нас сожрут живьём!»"
-          },
-          {
-            label: "Холодно выбить тесак и перехватить дыхание, пока Каин сваливает вину на судьбу",
-            dSus: 10,
-            dBond: -6,
-            dApp: 12,
-            afterLine: "Марта: «Не визжи, как новичок. Или берём фартуки, или ложимся на стол вместо него»."
-          }
-        ]
-      },
-      {
-        title: "ПРОЛОГ · АКТ IV — НОВАЯ СМЕНА",
-        objective: "ЦЕЛЬ: НАЧАТЬ 1-Й ДЕНЬ ШЕСТИДНЕВНОГО ЦИКЛА",
-        speaker: "Марта",
-        who: "marta",
-        martaMood: "smirk",
-        cainMood: "panic",
-        text: "Ворота общины заперты на шестидневный цикл. Старейшины ждут «святое мясо» к завтраку. Мы не друзья и не святоши — просто подельники, которым нельзя облажаться.",
-        choices: [
-          {
-            label: "Надеть фартуки и заступить на 1-й день шестидневного цикла",
-            dSus: 0,
-            dBond: 6,
-            dApp: 6,
-            startMainCycle: true,
-            afterLine: "Каин: «Шесть дней... Ладно. Я придумаю отмазки, если ты будешь держать нож ровно»."
-          }
-        ]
-      }
-    ];
-
-    // ==================== ВЫБОР ЖЕРТВЫ ДНЁМ (СВЯЗКА С КУХНЕЙ И НОЧЬЮ) ====================
-    const VICTIM_POOL = [
-      {
-        id: "informant",
-        label: "Заманить скользкого доносчика у кладовой",
-        shortTag: "Жертва: доносчик",
-        orderTitle: "Пряная вырезка для Старейшины",
-        spice: "Перец и полынь",
-        clueDesc: "В кармане осталась медная бирка послушника",
-        dayReply: "Каин: «Этот стукач сам сунул нос не туда. Зато теперь никто не шепчет старейшинам на ухо».",
-        nightLine: "Марта: *(крутит медную бирку между пальцев)* «Забавно: он мечтал о „вознесении“, а стал ужином. Не забудь убрать бирку со стола»."
-      },
-      {
-        id: "overseer",
-        label: "Подставить надзирателя-нюхача после обхода",
-        shortTag: "Жертва: надзиратель",
-        orderTitle: "Жаркое под красным соусом",
-        spice: "Красный соус",
-        clueDesc: "На фартуке остался резкий запах дешёвого табака",
-        dayReply: "Марта: «Он слишком много принюхивался к нашим котлам. Пусть теперь Пророк ищет его по всей общине».",
-        nightLine: "Каин: «Мне до сих пор мерещится его взгляд... Если вечером мы накосячим с прожаркой, нас точно раскусят»."
-      },
-      {
-        id: "zealot",
-        label: "Выбрать фанатика-активиста из трапезной",
-        shortTag: "Жертва: фанатик",
-        orderTitle: "Травяное рагу «Очищение»",
-        spice: "Травы и соль",
-        clueDesc: "Слишком громкий крик при захвате у котлов",
-        dayReply: "Каин: «Он громче всех орал про чистоту поста. Ирония, мать её».",
-        nightLine: "Марта: «В зале шумели, когда мы его уводили. Если не вычистим следы — утром будут вопросы»."
-      }
-    ];
-
-    // ==================== 6 ДНЕЙ (УТРО -> ДЕНЬ/ЖЕРТВА -> КУХНЯ -> НОЧЬ) ====================
-    const SIX_DAYS = [
-      {
-        day: 1,
-        morning: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "cold",
-          cainMood: "panic",
-          text: "Первое утро после ночи в погребе. В трапезной уже шепчутся, что главный повар не вышел к утренней молитве. Как прикроем пропажу?",
-          choices: [
-            { label: "«Скажем, что он ушёл в глубокий пост по воле Пророка.»", dSus: 4, dBond: 10, dApp: 4, reply: "Марта: *(ухмыляется)* «Фанатики поверят любой красивой чуши, если сказать её с постным лицом»." },
-            { label: "«Просто молчим и делаем вид, что ничего не случилось.»", dSus: 14, dBond: -6, dApp: 2, reply: "Каин: «Молчать, когда все пялятся на наши руки? Шикарный план...»" }
-          ]
-        },
-        night: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "tired",
-          text: "Первый день позади. В каморке остались пара сухарей и остывший чай. Как тебе ощущения на новой должности?",
-          choices: [
-            { label: "«Противно, но мы справились. Держимся друг за друга.»", dSus: 0, dBond: 12, dApp: -2, reply: "Каин: «Смешно, что именно ты сейчас звучишь как голос разума»." },
-            { label: "«Скину всё на тебя, если начнут копать.»", dSus: 4, dBond: -14, dApp: 8, reply: "Марта: «Попробуй, Каин. Только помни, кто знает про твою панику в погребе»." }
-          ]
-        }
-      },
-      {
-        day: 2,
-        morning: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "sweet",
-          cainMood: "cold",
-          text: "Второй день. Послушники в белых рубахах выглядят как тени, а старейшины требуют добавки. Нам нужно решить, как держать их в узде.",
-          choices: [
-            { label: "Раздать пару крох покорным, чтобы создать видимость милости.", dSus: -5, dBond: 8, dApp: 4, reply: "Каин: «Дешёвый спектакль. Но работает»." },
-            { label: "Жёстко отшить всех, кто лезет к раздаче.", dSus: 10, dBond: 4, dApp: 10, reply: "Марта: «Пусть боятся. Напуганными проще управлять»." }
-          ]
-        },
-        night: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "cold",
-          cainMood: "smirk",
-          text: "Второй вечер закончился. Я заметил, что ты уже даже не морщишься, когда берёшь тесак.",
-          choices: [
-            { label: "«Это просто работа. Сделал, отмыл, забыл.»", dSus: 0, dBond: 8, dApp: 12, reply: "Марта: «Вот именно. Никакой лишней драмы»." },
-            { label: "«Не смей говорить, что мне это нравится.»", dSus: 2, dBond: -10, dApp: 2, reply: "Каин: «Ладно-ладно, не кипятись»." }
-          ]
-        }
-      },
-      {
-        day: 3,
-        morning: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "cold",
-          text: "Третий день — ровно середина цикла. Половину дороги мы уже прошли по лезвию.",
-          choices: [
-            { label: "«Ещё три дня — и либо сбежим, либо заберём власть.»", dSus: 4, dBond: 12, dApp: 10, reply: "Каин: «Звучит как план людей, которым уже нечего терять»." },
-            { label: "«Мне бы просто дожить до шестого утра без приключений.»", dSus: 2, dBond: -8, dApp: 0, reply: "Марта: «В этой общине „без приключений“ не бывает»." }
-          ]
-        },
-        night: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "tired",
-          cainMood: "panic",
-          text: "Ночь третьего дня. Кажется, старейшины начали перешёптываться чаще обычного.",
-          choices: [
-            { label: "Прикрыть Каина и разделить ночной дозор.", dSus: -4, dBond: 14, dApp: 4, reply: "Каин: «Спасибо... правда. Я бы один уже рехнулся»." },
-            { label: "Уйти в свой угол и не тратить силы на успокоение.", dSus: 3, dBond: -12, dApp: 6, reply: "Марта: «Спи, пока дают»." }
-          ]
-        }
-      },
-      {
-        day: 4,
-        morning: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "cold",
-          cainMood: "panic",
-          text: "Четвёртый день. Пророк лично заглянул в трапезную и долго смотрел на нас. Нервы на пределе.",
-          choices: [
-            { label: "Сыграть слаженно и подхватить легенду Каина без запинки.", dSus: -4, dBond: 14, dApp: 8, reply: "Марта: «Чисто. Даже я почти поверила»." },
-            { label: "Бросить Каина под лишний взгляд старейшин ради себя.", dSus: 8, dBond: -22, dApp: 10, reply: "Каин: «Ты правда готова сдать меня в любую секунду?!»" }
-          ]
-        },
-        night: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "cold",
-          cainMood: "cold",
-          text: "Четвёртая ночь. В каморке пахнет дымом и холодной сталью. Всё ближе момент, когда маски спадут.",
-          choices: [
-            { label: "«Мы зашли слишком далеко, чтобы сдаваться сейчас.»", dSus: 2, dBond: 10, dApp: 10, reply: "Каин: «Согласен. Обратного билета нет»." },
-            { label: "«Каждый сам за себя, если запахнет жареным.»", dSus: 4, dBond: -16, dApp: 6, reply: "Марта: «Запомнила»." }
-          ]
-        }
-      },
-      {
-        day: 5,
-        morning: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "smirk",
-          text: "Пятый день. Община кипит от голода, а верхушка готовится к последнему большому пиру перед закрытием цикла.",
-          choices: [
-            { label: "Подготовить почву для побега или переворота на шестой день.", dSus: 4, dBond: 14, dApp: 12, reply: "Каин: «Наконец-то виден свет в конце этого тоннеля»." },
-            { label: "Скрыть свои истинные намерения даже от напарника.", dSus: 5, dBond: -16, dApp: 10, reply: "Марта: «Меньше знают — крепче спят»." }
-          ]
-        },
-        night: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "smirk",
-          cainMood: "tired",
-          text: "Пятая ночь. Остался всего один день до развязки шестидневного цикла.",
-          choices: [
-            { label: "«Завтра всё решится. Выспись, насколько сможешь.»", dSus: 0, dBond: 10, dApp: 4, reply: "Марта: «Редкий здравый совет от тебя»." },
-            { label: "«Завтра кто-то не доживёт до утра.»", dSus: 4, dBond: -8, dApp: 14, reply: "Каин: «Не говори так...»" }
-          ]
-        }
-      },
-      {
-        day: 6,
-        morning: {
-          speaker: "Каин",
-          who: "cain",
-          martaMood: "cold",
-          cainMood: "smirk",
-          text: "Шестой день. На столе — финальный цикл подачи, а за стенами общины уже слышен ветер перемен.",
-          choices: [
-            { label: "Выйти на смену и довести шестой день до конца.", dSus: 4, dBond: 8, dApp: 8, reply: "Марта: «Погнали. Посмотрим, чей ужин окажется последним»." }
-          ]
-        },
-        night: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "smirk",
-          text: "Шестая ночь подходит к концу. Всё, что мы сделали за эти шесть дней, сейчас определит наш финал.",
-          choices: [
-            { label: "Встретить финал шестидневного цикла", dSus: 0, dBond: 0, dApp: 0, isEndingTrigger: true }
-          ]
-        }
-      }
-    ];
-
-    const SAVE_KEY = "holy_meat_v3";
-
-    const state = {
-      mode: "prologue", // prologue | main
-      prologueIdx: 0,
-      dayIdx: 0,
-      phase: "morning", // morning | victim | night
-      suspicion: 15,
-      bond: 50,
-      appetite: 20, // принятие правил «святого мяса» и власти
-      evidence: 0,  // накопленные улики / огрехи кухни
-      selectedVictim: VICTIM_POOL[0],
-      room: "cell",
-      marta: { x: 150, y: 185 },
-      cain: { x: 112, y: 192 },
-      keys: {},
-      doorCooldown: 0
-    };
-
-    const el = {
-      titleScreen: document.getElementById("titleScreen"),
-      gameScreen: document.getElementById("gameScreen"),
-      menuCainSlot: document.getElementById("menuCainSlot"),
-      menuMartaSlot: document.getElementById("menuMartaSlot"),
-      menuNewGame: document.getElementById("menuNewGame"),
-      menuContinue: document.getElementById("menuContinue"),
-      menuAudio: document.getElementById("menuAudio"),
-      menuAbout: document.getElementById("menuAbout"),
-      menuWarning: document.getElementById("menuWarning"),
-      backToMenuBtn: document.getElementById("backToMenuBtn"),
-      hudStatus: document.getElementById("hudStatus"),
-      susBar: document.getElementById("susBar"),
-      bondBar: document.getElementById("bondBar"),
-      gameMartaCard: document.getElementById("gameMartaCard"),
-      gameCainCard: document.getElementById("gameCainCard"),
-      martaMoodLabel: document.getElementById("martaMoodLabel"),
-      cainMoodLabel: document.getElementById("cainMoodLabel"),
-      gameMartaLabel: document.getElementById("gameMartaLabel"),
-      gameCainLabel: document.getElementById("gameCainLabel"),
-      phaseTitle: document.getElementById("phaseTitle"),
-      objectiveTag: document.getElementById("objectiveTag"),
-      whoSpoke: document.getElementById("whoSpoke"),
-      speechText: document.getElementById("speechText"),
-      optionsBox: document.getElementById("optionsBox"),
-      roomPrompt: document.getElementById("roomPrompt"),
-      inspectBtn: document.getElementById("inspectBtn"),
-      quickAudioBtn: document.getElementById("quickAudioBtn"),
-      canvas: document.getElementById("mapCanvas"),
-      // Кухня
-      cookOverlay: document.getElementById("cookOverlay"),
-      orderText: document.getElementById("orderText"),
-      victimNoteText: document.getElementById("victimNoteText"),
-      cookTimerText: document.getElementById("cookTimerText"),
-      stCut: document.getElementById("stCut"),
-      stCook: document.getElementById("stCook"),
-      stServe: document.getElementById("stServe"),
-      cutCursor: document.getElementById("cutCursor"),
-      cutScoreText: document.getElementById("cutScoreText"),
-      btnCutAction: document.getElementById("btnCutAction"),
-      spiceReqText: document.getElementById("spiceReqText"),
-      spiceRow: document.getElementById("spiceRow"),
-      heatCursor: document.getElementById("heatCursor"),
-      heatText: document.getElementById("heatText"),
-      btnHeatToggle: document.getElementById("btnHeatToggle"),
-      serveSummary: document.getElementById("serveSummary"),
-      btnServeDish: document.getElementById("btnServeDish"),
-      cookStatusLine: document.getElementById("cookStatusLine"),
-      // Прочие модалки
-      audioOverlay: document.getElementById("audioOverlay"),
-      volSlider: document.getElementById("volSlider"),
-      toggleMuteBtn: document.getElementById("toggleMuteBtn"),
-      closeAudioBtn: document.getElementById("closeAudioBtn"),
-      infoOverlay: document.getElementById("infoOverlay"),
-      infoTitle: document.getElementById("infoTitle"),
-      infoBody: document.getElementById("infoBody"),
-      closeInfoBtn: document.getElementById("closeInfoBtn"),
-      endOverlay: document.getElementById("endOverlay"),
-      endTitle: document.getElementById("endTitle"),
-      endBody: document.getElementById("endBody"),
-      restartFromEndBtn: document.getElementById("restartFromEndBtn")
-    };
-
-    const ctx = el.canvas.getContext("2d");
-
-    function clamp(v, min, max) {
-      return Math.max(min, Math.min(max, v));
-    }
-
-    function saveGame() {
-      localStorage.setItem(
-        SAVE_KEY,
-        JSON.stringify({
-          mode: state.mode,
-          prologueIdx: state.prologueIdx,
-          dayIdx: state.dayIdx,
-          phase: state.phase,
-          suspicion: state.suspicion,
-          bond: state.bond,
-          appetite: state.appetite,
-          evidence: state.evidence,
-          victimId: state.selectedVictim.id,
-          room: state.room
-        })
-      );
-      refreshContinue();
-    }
-
-    function refreshContinue() {
-      el.menuContinue.disabled = !localStorage.getItem(SAVE_KEY);
-    }
-
-    function loadGame() {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) return false;
-      try {
-        const d = JSON.parse(raw);
-        state.mode = d.mode || "prologue";
-        state.prologueIdx = clamp(d.prologueIdx || 0, 0, PROLOGUE_STEPS.length - 1);
-        state.dayIdx = clamp(d.dayIdx || 0, 0, SIX_DAYS.length - 1);
-        state.phase = d.phase || "morning";
-        state.suspicion = clamp(d.suspicion ?? 15, 0, 100);
-        state.bond = clamp(d.bond ?? 50, 0, 100);
-        state.appetite = clamp(d.appetite ?? 20, 0, 100);
-        state.evidence = clamp(d.evidence ?? 0, 0, 100);
-        state.selectedVictim = VICTIM_POOL.find((v) => v.id === d.victimId) || VICTIM_POOL[0];
-        state.room = ROOM_MAP[d.room] ? d.room : "cell";
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function syncAudioTheme() {
-      if (!el.gameScreen.classList.contains("active")) {
-        soundEngine.setTheme("menu");
-      } else if (state.mode === "prologue") {
-        soundEngine.setTheme("prologue");
-      } else if (state.suspicion >= 60 || state.evidence >= 35) {
-        soundEngine.setTheme("tense");
-      } else if (state.room === "kitchen") {
-        soundEngine.setTheme("kitchen");
-      } else {
-        soundEngine.setTheme("day");
-      }
-    }
-
-    function updateHud() {
-      state.suspicion = clamp(state.suspicion, 0, 100);
-      state.bond = clamp(state.bond, 0, 100);
-      state.appetite = clamp(state.appetite, 0, 100);
-      state.evidence = clamp(state.evidence, 0, 100);
-
-      el.susBar.style.width = `${state.suspicion}%`;
-      el.bondBar.style.width = `${state.bond}%`;
-
-      if (state.mode === "prologue") {
-        el.hudStatus.textContent = `ПРОЛОГ (${state.prologueIdx + 1}/4) · ${ROOM_MAP[state.room].name}`;
-      } else {
-        const pMap = { morning: "УТРО", victim: "ДЕНЬ · ВЫБОР", night: "НОЧЬ" };
-        el.hudStatus.textContent = `ДЕНЬ ${state.dayIdx + 1}/6 · ${pMap[state.phase]} · ${ROOM_MAP[state.room].name}`;
-      }
-      syncAudioTheme();
-    }
-
-    function setPortraits(mMood, cMood, activeWho) {
-      el.gameMartaCard.innerHTML = createMarthaSVG(mMood, "");
-      el.gameCainCard.innerHTML = createCainSVG(cMood, "alt");
-      el.martaMoodLabel.textContent = MOOD_LABELS[mMood] || mMood;
-      el.cainMoodLabel.textContent = MOOD_LABELS[cMood] || cMood;
-      el.gameMartaCard.classList.toggle("speaking", activeWho === "marta");
-      el.gameCainCard.classList.toggle("speaking", activeWho === "cain");
-      el.gameMartaLabel.classList.toggle("speaking", activeWho === "marta");
-      el.gameCainLabel.classList.toggle("speaking", activeWho === "cain");
-    }
-
-    function showReplyThenContinue(replyText, onNext) {
-      el.whoSpoke.textContent = "ПЕРЕПАЛКА";
-      el.speechText.textContent = replyText;
-      el.optionsBox.innerHTML = "";
-      const btn = document.createElement("button");
-      btn.className = "opt-btn";
-      btn.textContent = "Продолжить";
-      btn.onclick = () => {
-        soundEngine.playFx(450);
-        onNext();
-      };
-      el.optionsBox.appendChild(btn);
-    }
-
-    function renderCurrentStory() {
-      updateHud();
-      saveGame();
-
-      if (state.mode === "prologue") {
-        const step = PROLOGUE_STEPS[state.prologueIdx];
-        setPortraits(step.martaMood, step.cainMood, step.who);
-        el.phaseTitle.textContent = step.title;
-        el.objectiveTag.textContent = step.objective;
-        el.whoSpoke.textContent = step.speaker;
-        el.speechText.textContent = step.text;
-        el.optionsBox.innerHTML = "";
-
-        step.choices.forEach((c) => {
-          const btn = document.createElement("button");
-          btn.className = "opt-btn";
-          const locked = step.requireRoom && state.room !== step.requireRoom;
-          btn.textContent = locked
-            ? `[Сначала пройди через двери в локацию: ${ROOM_MAP[step.requireRoom].name}]`
-            : c.label;
-          btn.disabled = locked;
-          btn.onclick = () => {
-            soundEngine.playFx(560);
-            state.suspicion += c.dSus || 0;
-            state.bond += c.dBond || 0;
-            state.appetite += c.dApp || 0;
-            updateHud();
-
-            showReplyThenContinue(c.afterLine || "...", () => {
-              if (c.startMainCycle) {
-                state.mode = "main";
-                state.dayIdx = 0;
-                state.phase = "morning";
-              } else {
-                state.prologueIdx += 1;
-              }
-              renderCurrentStory();
-            });
-          };
-          el.optionsBox.appendChild(btn);
-        });
-        return;
-      }
-
-      const dayData = SIX_DAYS[state.dayIdx];
-
-      // Фаза ДЕНЬ: выбор, кого заманить/подставить для вечернего ужина
-      if (state.phase === "victim") {
-        setPortraits("smirk", "cold", "marta");
-        el.phaseTitle.textContent = `ДЕНЬ ${dayData.day} ИЗ 6 — ДЕНЬ · ВЫБОР ЖЕРТВЫ`;
-        el.objectiveTag.textContent = "ВЫБОР ОПРЕДЕЛЯЕТ ВЕЧЕРНЮЮ КУХНЮ И НОЧНОЙ РАЗГОВОР";
-        el.whoSpoke.textContent = "Марта";
-        el.speechText.textContent =
-          "Пост давит на общину, а старейшины не простят пустых тарелок. Кого выведем на вечерний расчёт сегодня?";
-        el.optionsBox.innerHTML = "";
-
-        VICTIM_POOL.forEach((v) => {
-          const btn = document.createElement("button");
-          btn.className = "opt-btn";
-          btn.textContent = `${v.label} — ${v.orderTitle}`;
-          btn.onclick = () => {
-            soundEngine.playFx(540);
-            state.selectedVictim = v;
-            state.appetite += 6;
-            state.evidence += 5;
-            updateHud();
-            showReplyThenContinue(`${v.dayReply} (${v.clueDesc})`, () => {
-              state.room = "kitchen";
-              state.marta = { x: 260, y: 205 };
-              openFullKitchenMode(v);
-            });
-          };
-          el.optionsBox.appendChild(btn);
-        });
-        return;
-      }
-
-      // Фазы УТРО и НОЧЬ
-      const block = state.phase === "morning" ? dayData.morning : dayData.night;
-      const nightText =
-        state.phase === "night" && state.selectedVictim
-          ? `${block.text} ${state.selectedVictim.nightLine}`
-          : block.text;
-
-      setPortraits(block.martaMood, block.cainMood, block.who);
-      el.phaseTitle.textContent = `ДЕНЬ ${dayData.day} ИЗ 6 — ${state.phase === "morning" ? "УТРО" : "НОЧЬ В КАМОРКЕ"}`;
-      el.objectiveTag.textContent =
-        state.phase === "morning"
-          ? "УТРО · ЗАТЕМ ДНЕВНОЙ ВЫБОР И ВЕЧЕРНЯЯ КУХНЯ"
-          : "НОЧЬ · ОТЛОЖЕННЫЕ УЛИКИ И ПРОВЕРКИ";
-      el.whoSpoke.textContent = block.speaker;
-      el.speechText.textContent = nightText;
-      el.optionsBox.innerHTML = "";
-
-      block.choices.forEach((c) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = c.label;
-        btn.onclick = () => {
-          soundEngine.playFx(520);
-          state.suspicion += c.dSus || 0;
-          state.bond += c.dBond || 0;
-          state.appetite += c.dApp || 0;
-          updateHud();
-
-          if (state.suspicion >= 100) {
-            finishStory(
-              "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
-              "Подозрения достигли предела. Секрет общины раскрыт — на следующее утро за столом оказались вы."
-            );
-            return;
-          }
-
-          if (c.isEndingTrigger) {
-            evaluateEnding();
-            return;
-          }
-
-          showReplyThenContinue(c.reply || "...", () => {
-            if (state.phase === "morning") {
-              state.phase = "victim";
-              renderCurrentStory();
-            } else {
-              // Отложенная проверка улик и огрехов кухни при переходе к следующему дню
-              if (state.evidence >= 30) {
-                state.suspicion += 10;
-                state.evidence = Math.max(0, state.evidence - 15);
-              }
-              if (state.suspicion >= 100) {
-                finishStory(
-                  "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
-                  "Накопленные улики и огрехи на кухне всплыли при утренней проверке. Скрываться больше негде."
-                );
-                return;
-              }
-              state.dayIdx += 1;
-              state.phase = "morning";
-              renderCurrentStory();
-            }
-          });
-        };
-        el.optionsBox.appendChild(btn);
-      });
-    }
-
-    // ==================== РЕЖИМ ГОТОВКИ ====================
-    const kitchenState = {
-      active: false,
-      timer: 35,
-      intervalId: null,
-      animId: null,
-      cutPos: 0,
-      cutDir: 1,
-      cutsDone: 0,
-      heating: false,
-      heatVal: 0,
-      selectedSpice: "",
-      requiredSpice: "Перец и полынь"
-    };
-
-    function openFullKitchenMode(victim) {
-      soundEngine.setTheme("kitchen");
-      kitchenState.active = true;
-      kitchenState.timer = 35;
-      kitchenState.cutPos = 0;
-      kitchenState.cutDir = 1;
-      kitchenState.cutsDone = 0;
-      kitchenState.heating = false;
-      kitchenState.heatVal = 0;
-      kitchenState.selectedSpice = "";
-      kitchenState.requiredSpice = victim.spice;
-
-      el.orderText.textContent = `ЗАКАЗ: ${victim.orderTitle}`;
-      el.victimNoteText.textContent = victim.shortTag;
-      el.spiceReqText.textContent = `Специя: «${victim.spice}», прожарка: 70–90%.`;
-      el.cutScoreText.textContent = "Резы: 0 / 2";
-      el.heatText.textContent = "Прожарка: 0% · Специя: нет";
-      el.btnHeatToggle.textContent = "Включить огонь";
-      el.serveSummary.textContent = "Сделай два точных реза, выбери специю и прожарь до 70–90%.";
-      el.cookStatusLine.textContent = "";
-      el.stCut.classList.add("active-station");
-      el.stCook.classList.remove("active-station");
-      el.stServe.classList.remove("active-station");
-
-      document.querySelectorAll(".spice-btn").forEach((b) => b.classList.remove("selected"));
-      el.cookOverlay.classList.remove("hidden");
-
-      clearInterval(kitchenState.intervalId);
-      kitchenState.intervalId = setInterval(() => {
-        if (!kitchenState.active) return;
-        kitchenState.timer -= 1;
-        el.cookTimerText.textContent = `ВРЕМЯ: ${kitchenState.timer}с`;
-        if (kitchenState.timer <= 0) {
-          completeKitchenShift(false, "Время смены вышло — блюдо задержалось, улики не убраны.");
-        }
-      }, 1000);
-
-      const stepKitchen = () => {
-        if (!kitchenState.active) return;
-        if (kitchenState.cutsDone < 2) {
-          kitchenState.cutPos += kitchenState.cutDir * 2.15;
-          if (kitchenState.cutPos >= 98) {
-            kitchenState.cutPos = 98;
-            kitchenState.cutDir = -1;
-          } else if (kitchenState.cutPos <= 0) {
-            kitchenState.cutPos = 0;
-            kitchenState.cutDir = 1;
-          }
-          el.cutCursor.style.left = `${kitchenState.cutPos}%`;
-        }
-
-        if (kitchenState.heating) {
-          kitchenState.heatVal = Math.min(100, kitchenState.heatVal + 0.56);
-          el.heatCursor.style.left = `${kitchenState.heatVal}%`;
-          el.heatText.textContent = `Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice || "нет"}`;
-          refreshServeCard();
-        }
-
-        kitchenState.animId = requestAnimationFrame(stepKitchen);
-      };
-      cancelAnimationFrame(kitchenState.animId);
-      kitchenState.animId = requestAnimationFrame(stepKitchen);
-    }
-
-    function refreshServeCard() {
-      const ok =
-        kitchenState.cutsDone >= 2 &&
-        kitchenState.heatVal >= 70 &&
-        kitchenState.heatVal <= 90 &&
-        kitchenState.selectedSpice === kitchenState.requiredSpice;
-      if (ok) {
-        el.stServe.classList.add("active-station");
-        el.serveSummary.textContent = "Блюдо готово к подаче: чистый рез, нужная специя и прожарка.";
-      } else {
-        el.serveSummary.textContent = `Резы: ${kitchenState.cutsDone}/2 · Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice || "нет"}`;
-      }
-    }
-
-    el.btnCutAction.onclick = () => {
-      if (!kitchenState.active || kitchenState.cutsDone >= 2) return;
-      if (kitchenState.cutPos >= 34 && kitchenState.cutPos <= 66) {
-        soundEngine.playFx(720, "triangle", 0.08);
-        kitchenState.cutsDone += 1;
-        el.cutScoreText.textContent = `Резы: ${kitchenState.cutsDone} / 2`;
-        el.cookStatusLine.textContent = "Точный рез.";
-        if (kitchenState.cutsDone >= 2) {
-          el.stCut.classList.remove("active-station");
-          el.stCook.classList.add("active-station");
-        }
-      } else {
-        soundEngine.playFx(180, "sawtooth", 0.12);
-        state.evidence += 8;
-        el.cookStatusLine.textContent = "Нож соскользнул — на столе остался лишний след.";
-      }
-      refreshServeCard();
-    };
-
-    document.querySelectorAll(".spice-btn").forEach((btn) => {
-      btn.onclick = () => {
-        soundEngine.playFx(600);
-        document.querySelectorAll(".spice-btn").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        kitchenState.selectedSpice = btn.dataset.spice;
-        el.heatText.textContent = `Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice}`;
-        refreshServeCard();
-      };
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>СВЯТОЕ МЯСО</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050203;color:#f4eee6;font-family:Georgia,serif;overflow:hidden;user-select:none;touch-action:none}
+#g{position:absolute;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);container-type:inline-size;background:#000}
+canvas{width:100%;height:100%;display:block}.o{position:absolute}
+#hud{left:1.2cqw;top:.8cqw;right:1.2cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.35cqw;color:#cfc6bc;text-shadow:0 0 4px #000;pointer-events:none;gap:1cqw}
+#hud *{pointer-events:auto}#hud input{width:6.5cqw;accent-color:#e0113f}
+.b{background:#0b0607;color:#f4eee6;border:1px solid #c4123a;font:inherit;cursor:pointer;padding:.45cqw 1cqw}
+.b:hover:not(:disabled){background:#c4123a}.b:disabled{opacity:.35;cursor:default}
+#menu{inset:0;display:none;flex-direction:column;align-items:center;padding-top:2cqw;pointer-events:none}#menu *{pointer-events:auto}
+h1{margin:0;font:900 8.4cqw Impact,'Arial Black',sans-serif;letter-spacing:.3cqw;color:#e0113f;text-shadow:.3cqw .3cqw 0 #000,-.15cqw 0 0 #fff5;animation:gl 4s infinite}
+@keyframes gl{0%,92%,100%{transform:none}94%{transform:translate(.5cqw,0) skewX(6deg)}96%{transform:translate(-.5cqw,0)}}
+#sub{font-size:1.6cqw;color:#cfc6bc;margin:.3cqw 0 1cqw}
+#mb{display:flex;flex-direction:column;gap:.6cqw;width:22cqw}#mb .b{font-size:1.8cqw;padding:.7cqw}
+#dlg{left:3%;right:3%;bottom:2.5%;min-height:13cqw;max-height:24cqw;overflow-y:auto;background:#080405f2;border:2px solid #c4123a;padding:1.1cqw 1.7cqw;display:none;cursor:pointer}
+#nm{color:#ff2a55;font:bold 1.85cqw Impact,sans-serif;letter-spacing:.1cqw;margin-bottom:.35cqw}#tx{font-size:1.8cqw;line-height:1.35}
+#ch{left:18%;right:18%;bottom:25.5%;display:flex;flex-direction:column;gap:.45cqw;max-height:46cqw;overflow-y:auto}#ch .b{font-size:1.55cqw;text-align:left;padding:.65cqw 1.1cqw}
+#note{left:50%;top:10.5%;transform:translateX(-50%);max-width:74cqw;background:#0a0406e8;border:1px solid #c4123a;padding:.55cqw 1.2cqw;font-size:1.45cqw;color:#f4eee6;text-align:center;display:none;pointer-events:none}
+#pop,#end{inset:7%;background:#0a0507f6;border:2px solid #c4123a;padding:3cqw;font-size:1.7cqw;line-height:1.5;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1.5cqw}
+#end{inset:0;background:#050102f5;border:0}#et{font:900 7cqw Impact,sans-serif;color:#e0113f}
+</style></head><body><div id="g"><canvas id="c" width="960" height="540"></canvas>
+<div id="hud" class="o"><span id="hl"></span><span style="display:flex;align-items:center;gap:.5cqw"><button class="b" id="ins">Осмотреть [E]</button><button class="b" id="fs">⛶</button><button class="b" id="snd">♪ Звук</button><input id="vol" type="range" min="0" max="100" value="50"></span></div>
+<div id="note" class="o"></div>
+<div id="menu" class="o"><h1>СВЯТОЕ МЯСО</h1><div id="sub">Закрытая община «Свет Истины». Пост продолжается.</div><div id="mb"></div></div>
+<div id="ch" class="o"></div>
+<div id="dlg" class="o"><div id="nm"></div><div id="tx"></div></div>
+<div id="pop" class="o"><div id="pt"></div><button class="b" onclick="pop()">Понятно</button></div>
+<div id="end" class="o"><div id="et"></div><div id="es" style="max-width:62cqw"></div><button class="b" onclick="menu()">В меню</button></div></div>
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),c=cv.getContext('2d'),W=960,H=540,RN=['Каморка','Трапезная','Кухня','Погреб'];
+const R=(a,b,w,h,f)=>{c.fillStyle=f;c.fillRect(a,b,w,h)},E=(a,b,x,y,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(a,b,x,y,0,0,7);c.fill()},L=(a,b,d,e,w,s)=>{c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()};
+let S,mode='menu',T=0,room=0,px=300,tx=300,cx=240,fd=0,dir=1,Q=[],qi=0,after=null,ch=null,full='',tw=0,eM='meek',eK='paranoid',spk='',CK=null,keys={},seen=[],noteT=0;
+
+/* ===== АУДИО ===== */
+let AC,mg,vol=.5,MS='menu',mi=0;
+function au(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=vol;mg.connect(AC.destination)}catch(e){}}if(AC&&AC.state=='suspended')AC.resume()}
+function tone(f,d,ty,v){if(!AC||!mg||mg.gain.value<=0)return;let o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.1)}
+function noise(d,v,f){if(!AC||!mg||mg.gain.value<=0)return;let n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);let s=AC.createBufferSource(),g=AC.createGain(),q=AC.createBiquadFilter();q.type='bandpass';q.frequency.value=f;s.buffer=b;g.gain.value=v;s.connect(q);q.connect(g);g.connect(mg);s.start()}
+const sfx=k=>{if(k=='hit'){noise(.15,.6,1800);tone(180,.2,'square',.08)}if(k=='miss')tone(70,.4,'sawtooth',.14);if(k=='door'){tone(110,.4,'sawtooth',.05);noise(.3,.2,400)}if(k=='ui')tone(440,.06,'square',.03);if(k=='end'){tone(65.4,2.2,'sawtooth',.09);tone(98,2.2,'sine',.07)}};
+const mus=m=>{if(MS!=m)mi=0;MS=m};
+setInterval(()=>{if(!AC||AC.state!='running'||!mg||mg.gain.value<=0)return;mi++;
+if(MS=='menu'){if(mi%8==1){tone(55,3.2,'sawtooth',.05);tone(55.7,3.2,'sine',.05)}if(mi%2==0)tone([220,261.6,329.6,246.9][(mi/2|0)%4],1.2,'triangle',.05)}
+else if(MS=='commune'){if(mi%10==1)[110,130.8,164.8].forEach(f=>tone(f,4,'sine',.05));if(mi%7==3)tone([523,659,587][mi%3],2,'sine',.025)}
+else if(MS=='tense'){if(mi%12==1){tone(73.4,4.5,'sawtooth',.04);tone(103.8,4.5,'sawtooth',.03)}if(mi%3==0)tone(50,.25,'sine',.15)}
+else if(MS=='kitchen'){noise(.06,.25,3500);if(mi%4==0)tone(55,.5,'square',.05)}
+else if(MS=='end'){if(mi%6==1){tone(55,2.6,'sawtooth',.06);tone(73.4,2.6,'sine',.05)}}},350);
+$('vol').oninput=e=>{vol=e.target.value/100;au();if(mg)mg.gain.value=vol};
+$('snd').onclick=()=>{au();let m=mg&&mg.gain.value>0;if(!mg)return;mg.gain.value=m?0:vol;$('snd').textContent=m?'♪ Выкл':'♪ Звук'};
+$('fs').onclick=()=>{au();sfx('ui');if(!document.fullscreenElement)$('g').requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{})};
+
+/* ===== ПОДСКАЗКА / ОСМОТР ===== */
+function showNote(txt,dur=3.2){let n=$('note');n.textContent=txt;n.style.display='block';noteT=dur}
+const ROOM_INS=[
+  ['Нары и щель у доски: под половицей лежит старая заточка и пахнет холодным дымом из вытяжки.', 'Каин: «Если нас поймают здесь — никакая молитва не прикроет».'],
+  ['Длинный стол «Света Истины»: пустые миски поста и жирные пятна на скатерти у мест старейшин.', 'Марта: «Пост для одних, банкет для других. Классика».'],
+  ['Разделочный стол и плита: глубокие зарубки от тесака и вытяжка, куда уходит лишний дым.', 'Марта: «Смена есть смена. Только без жалоб на запах».'],
+  ['Холодный погреб с крюками: влажный камень, соляные бочки и тень прежнего повара.', 'Каин: «Крюки качаются сами. Наверное, сквозняк... наверное».']
+];
+function inspectHere(){
+  if(mode!='walk'||!S)return;au();sfx('ui');
+  let item=ROOM_INS[room]||ROOM_INS[0];
+  showNote(item[0],4);
+}
+$('ins').onclick=inspectHere;
+
+/* ===== ПЕРСОНАЖИ ===== */
+const EM={meek:[-4,1,.7,0],smirk:[3,.7,1,1],cold:[5,.5,0,0],angry:[9,.85,-.7,0],paranoid:[-5,1.3,-.4,2],tired:[-1,.35,-.4,0],n:[0,1,.2,0]};
+function bust(w,emo,X,Y,s,act){const e=EM[emo]||EM.n,M=w=='M',sk=M?'#f3dccf':'#d8bfae';let ob=act?Math.sin(T*5)*2:Math.sin(T*1.6)*3;
+c.save();c.translate(X,Y+ob);c.scale(s,s);c.globalAlpha=act?1:.45;
+if(act){c.strokeStyle='#c4123a88';c.lineWidth=2;c.strokeRect(-76,-92,152,225)}
+if(M){L(40,-40,95,10+Math.sin(T*2)*8,26,'#e6d28a');L(95,10,85,70,18,'#e6d28a')}
+c.fillStyle=M?'#17090d':'#eee7dc';c.beginPath();c.moveTo(-150,380);c.quadraticCurveTo(-140,95,0,90);c.quadraticCurveTo(140,95,150,380);c.fill();
+c.fillStyle=M?'#eee7dc':'#8e0f2a';c.fillRect(-70,150,140,240);if(M)E(-30,230,9,6,'#c4123a');else{c.fillStyle='#e0113f';c.fillRect(-35,80,70,24)}
+R(-18,50,36,50,sk);E(0,0,66,80,sk);
+if(M){E(0,-40,70,48,'#e6d28a');E(0,-52,60,30,'#e6d28a');[-55,-48,52].forEach((x,i)=>L(x,-40,x+(i?14:-10),30,3,'#e6d28a'))}
+else{c.fillStyle='#16090c';c.beginPath();c.moveTo(-72,-5);for(let i=0;i<8;i++)c.lineTo(-72+i*20,-78-(i%2)*24+Math.sin(T+i)*2);c.lineTo(72,-5);c.lineTo(50,-40);c.lineTo(-50,-40);c.fill()}
+let op=e[1]*(T%3.7<.12?.1:1),sh=e[3]==2?Math.sin(T*3)*4:0;
+for(const d of[-1,1]){let ex=d*27;E(ex,-4,14,Math.max(1,10*op),'#fff');E(ex+sh,-4,5,Math.min(5,Math.max(1,5*op)),'#120508');
+let by=-34-(e[3]==1&&d==1?8:0)-(e[3]==2?5:0);L(d*44,by,d*12,by+e[0]*1.1,5,M?'#bba66a':'#0c0507')}
+if(emo=='tired'){c.globalAlpha*=.4;E(-27,12,14,5,'#3a1a24');E(27,12,14,5,'#3a1a24');c.globalAlpha=act?1:.45}
+if(emo=='cold'){c.globalAlpha*=.3;R(-66,-20,132,28,'#000');c.globalAlpha=act?1:.45}
+if(M){c.strokeStyle='#ddd';c.lineWidth=2;for(const d of[-1,1]){c.beginPath();c.arc(d*27,-4,19,0,7);c.stroke()}L(-8,-4,8,-4,2,'#ddd')}
+let tk=act&&mode=='dlg'&&tw<full.length,my=42;c.strokeStyle='#5a0d1c';c.lineWidth=4;c.beginPath();c.moveTo(-22,my);c.quadraticCurveTo(0,my+e[2]*18,22,my-(e[3]==1?8:0));c.stroke();
+if(tk)E(0,my+6,10,2+Math.abs(Math.sin(T*14))*7,'#3a050f');if(emo=='paranoid')E(60,-30,4,7,'#fff');
+c.restore()}
+function fig(X,Y,w,mv,f){let M=w=='M',b=mv?Math.sin(T*12)*4:0;c.save();c.translate(X,Y);c.scale(f,1);
+L(-8,-40,-8+b,0,7,'#120a0c');L(8,-40,8-b,0,7,'#120a0c');R(-17,-98,34,60,M?'#17090d':'#d8d0c6');R(-13,-88,26,50,M?'#eee7dc':'#8e0f2a');
+E(0,-115,15,17,M?'#f3dccf':'#d8bfae');
+if(M){E(0,-124,16,11,'#e6d28a');L(-12,-122,-26,-104+b,6,'#e6d28a');c.strokeStyle='#ddd';c.lineWidth=1.5;c.beginPath();c.arc(6,-115,5,0,7);c.stroke()}
+else{c.fillStyle='#16090c';c.beginPath();c.moveTo(-16,-118);for(let i=0;i<5;i++)c.lineTo(-16+i*8,-140+(i%2)*8);c.lineTo(16,-118);c.fill();E(7,-115,2,2,'#e0113f')}
+c.restore()}
+
+/* ===== СЦЕНЫ ===== */
+const candle=(a,b)=>{let f=Math.sin(T*9+a)*1.5,g=c.createRadialGradient(a,b-14,2,a,b-14,60);g.addColorStop(0,'#ff2a4a55');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(a-60,b-74,120,120);R(a-4,b-4,8,18,'#eee3d5');E(a+f/2,b-9,3,6+f/3,'#ff5a3a')};
+const sheet=(X,Y)=>{c.fillStyle='#e9e2d8';c.beginPath();c.moveTo(X-90,Y);c.quadraticCurveTo(X-60,Y-45,X-10,Y-30);c.quadraticCurveTo(X+40,Y-55,X+90,Y);c.fill();E(X+30,Y-14,6,4,'#c4123a')};
+function bg(i){let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#16090d');g.addColorStop(1,'#050203');c.fillStyle=g;c.fillRect(0,0,W,H);R(0,410,W,130,'#0d0809');for(let k=0;k<12;k++)L(k*90-20,410,k*90-70,540,1,'#1f1114');
+if(i==0){R(50,230,230,14,'#3a2a22');R(50,330,230,14,'#3a2a22');R(50,230,10,180,'#3a2a22');R(270,230,10,180,'#3a2a22');R(60,244,210,22,'#e9e2d8');R(60,344,210,22,'#cfc7bc');
+R(560,110,160,120,'#07070a');L(640,110,640,230,6,'#3a2a22');L(560,170,720,170,6,'#3a2a22');E(600,140,14,14,'#d9d2c8');
+R(790,80,90,60,'#2a2024');for(let k=0;k<5;k++)L(800,90+k*10,870,90+k*10,2,'#0a0507');for(let k=0;k<4;k++){c.globalAlpha=.25-k*.05;E(830+Math.sin(T+k)*10+k*4,70-k*22-(T*8%20),16+k*4,12,'#aaa')}c.globalAlpha=1;
+c.strokeStyle='#c4123a';c.lineWidth=3;c.beginPath();c.arc(440,150,26,0,7);c.stroke();for(let k=0;k<12;k++){let a=k/12*6.28;L(440+Math.cos(a)*32,150+Math.sin(a)*32,440+Math.cos(a)*46,150+Math.sin(a)*46,2,'#c4123a')}
+R(400,370,70,40,'#3a2a22');candle(435,370)}
+if(i==1){R(100,0,30,410,'#0a0506');R(830,0,30,410,'#0a0506');R(380,40,200,200,'#8e0f2a');c.fillStyle='#fff';c.font='bold 24px Impact,sans-serif';c.textAlign='center';c.fillText('СВЕТ ИСТИНЫ',480,225);c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(480,130,34,0,7);c.stroke();for(let k=0;k<10;k++){let a=k*.628;L(480+Math.cos(a)*40,130+Math.sin(a)*40,480+Math.cos(a)*58,130+Math.sin(a)*58,3,'#fff')}
+R(150,350,660,18,'#eee7dc');R(150,368,660,40,'#cfc6ba');for(let k=0;k<8;k++)E(190+k*80,346,24,6,'#fff');[250,480,710].forEach(a=>candle(a,345));for(let k=0;k<7;k++)R(170+k*100,400,34,10,'#1c1013')}
+if(i==2){for(let r=0;r<6;r++)for(let k=0;k<12;k++)R(k*80,230+r*30,78,28,(k+r)%2?'#1c1013':'#25161a');for(let k=0;k<8;k++){L(70+k*120,0,70+k*120,50,2,'#555');E(70+k*120,70,20,20,'#2b2b2f')}
+R(600,110,230,8,'#555');for(let k=0;k<4;k++){R(620+k*50,118,30,10,'#bbb');R(632+k*50,118,6,0,'#bbb')}R(60,330,250,80,'#cfc7bc');R(60,410,250,6,'#777');R(690,290,190,120,'#1e1e22');E(780,285,50,16,'#333');for(let k=0;k<3;k++){c.globalAlpha=.3;E(780+Math.sin(T*2+k)*8,260-k*26,16,12,'#ddd');c.globalAlpha=1}
+R(380,360,200,50,'#bfb7ab');sheet(480,360);L(340,90,340,140,3,'#c4123a');R(330,140,20,14,'#efe7da')}
+if(i==3){for(let r=0;r<14;r++)L(0,r*30,W,r*30,1,'#1f1417');for(let k=0;k<20;k++)L(k*50+(k%2)*25,0,k*50+(k%2)*25,410,1,'#1a1114');R(0,60,W,6,'#444');for(let k=0;k<10;k++){let a=60+k*95;L(a,66,a,100,2,'#666');c.strokeStyle='#c4123a';c.lineWidth=4;c.beginPath();c.arc(a+8,112,12,3.3,6.2,true);c.stroke()}
+E(120,380,50,30,'#3a2a22');R(70,350,100,60,'#3a2a22');E(120,350,50,12,'#4a382d');R(600,370,250,40,'#2a2024');sheet(725,370);let g=c.createRadialGradient(480,200,5,480,200,200);g.addColorStop(0,'#ff3a5a33');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(280,0,400,400);R(474,180,12,26,'#999');E(480,170,10,6,'#ffb0a0');E(300,(T*120)%410,2,4,'#8e0f2a')}
+c.textAlign='left'}
+function doors(){c.font='15px Georgia';c.textAlign='center';if(room>0){R(0,250,56,160,'#2b1a14');R(6,256,44,148,'#3a2419');E(44,335,4,4,'#e0113f');c.fillStyle='#cfc6bc';c.fillText('◄ '+RN[room-1],76,238)}
+if(room<3){R(904,250,56,160,'#2b1a14');R(910,256,44,148,'#3a2419');E(916,335,4,4,'#e0113f');c.fillStyle='#cfc6bc';c.fillText(RN[room+1]+' ►',874,238)}c.textAlign='left'}
+let vg;function vig(){if(!vg){vg=c.createRadialGradient(480,270,200,480,270,640);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#000d')}c.fillStyle=vg;c.fillRect(0,0,W,H)}
+function menuScene(){bg(3);let k=T/2.5|0;bust('M',['meek','smirk','cold','tired'][k%4],175,215,1.25,1);bust('K',['paranoid','smirk','angry','tired'][(k+1)%4],785,215,1.25,1);
+L(480,0,480,300,3,'#555');c.strokeStyle='#c4123a';c.lineWidth=6;c.beginPath();c.arc(492,312,14,3.3,6.4,true);c.stroke();
+c.fillStyle='#050203';c.beginPath();c.moveTo(380,540);c.quadraticCurveTo(390,360,480,350);c.quadraticCurveTo(570,360,580,540);c.fill();R(350,470,260,70,'#2a2024');R(340,462,280,14,'#eee7dc');candle(390,462);candle(570,462);candle(480,462);vig()}
+
+/* ===== ДИАЛОГИ ===== */
+const NMAP={M:'Марта',K:'Каин',P:'Пророк Элиас',C:'Повар Гедеон'};
+const P=s=>s.split('~').map(l=>{let a=l.split('|');return{w:a[0],e:a[1],t:a.slice(2).join('|')}});
+function say(s,f){if(!s){f&&f();return}Q=P(s);qi=0;after=f;next()}
+function next(){if(qi>=Q.length){mode='walk';let f=after;after=null;$('dlg').style.display='none';f&&f();return}
+let l=Q[qi++];if(l.w=='M')eM=l.e;else if(l.w=='K')eK=l.e;spk=l.w;
+let n=NMAP[l.w]||(l.w=='N'?'Сцена':'');$('nm').textContent=n;$('nm').style.display=n?'block':'none';
+full=l.t.replace(/\{v\}/g,S.v||'повар').replace(/\{d\}/g,S.d);
+$('tx').style.fontStyle=l.w=='N'?'italic':'normal';
+$('tx').style.color=l.w=='N'?'#b9aea3':l.w=='P'?'#ffd2dc':'#f4eee6';
+tw=0;$('dlg').style.display='block';mode='dlg'}
+function adv(){if(mode!='dlg'||ch)return;sfx('ui');if(tw<full.length)tw=full.length;else next()}
+$('dlg').onclick=adv;
+function ask(o,f){ch=o;mode='dlg';let b=$('ch');b.innerHTML='';o.forEach((x,i)=>{let e=document.createElement('button');e.className='b';e.textContent=x.t;e.onclick=ev=>{ev.stopPropagation();pick(i,f)};b.appendChild(e)})}
+function pick(i,f){let o=ch[i];ch=null;$('ch').innerHTML='';sfx('ui');let a=o.fx||[0,0,0,0];S.tr=Math.max(0,Math.min(10,S.tr+a[0]));S.su=Math.max(0,S.su+a[1]);S.ev=Math.max(0,S.ev+a[2]);S.fa+=a[3];o.f&&o.f();say(o.r,f)}
+
+/* ===== ТЕКСТЫ ===== */
+const PH={pro:'Пролог',morn:'Утро',day:'День',eve:'Вечер',night:'Ночь'},OB={pro:'дойди до Погреба',morn:'',day:'иди в Трапезную',eve:'к разделочному столу на Кухне',night:'вернись в Каморку'};
+const PRO1='N|n|Лес. Третья неделя Великого Поста Очищения. Ужин — вода, в которой вчера вспомнили про луковицу.~K|tired|У меня в животе кто-то поёт псалмы. Громко. Фальшиво.~M|meek|Тише, брат Каин. Кротость — это когда голодный и улыбаешься.~K|paranoid|Тут никого. Можешь хоть раз не быть ангелом?~M|cold|...Хорошо. Третью ночь с кухни тянет жареным мясом. Мы жуём корешки, а кто-то жрёт.~K|paranoid|За подглядывание — на крюк. Я туда не пойду.';
+const PROC1=[{t:'Пойдём. Мне надо увидеть.',r:'K|angry|Ты нас угробишь, дрянь белокурая.~M|smirk|Тебе не привыкать.'},{t:'Каин, ты пойдёшь первым.',fx:[-1,0,0,0],r:'K|paranoid|Почему я?!~M|cold|Ты умеешь вовремя пугаться. Это полезно.'}];
+const PRO2='N|n|Погреб. Крюки, бочки, туша на столе под простынёй. Повар Гедеон пересчитывает мешки и медленно оборачивается.~C|angry|Послушники? В неурочный час? Пророк любит такие языки — солёными.~K|paranoid|Мы заблудились! Мы молились!~C|angry|Молились под моим ножом.~N|n|Тесак падает на Каина. Тот вжимается в стену, и лезвие входит в дерево.';
+const PROC2=[{t:'Ударить повара тем, что под рукой.',fx:[1,0,1,0],r:'M|cold|Раз.~K|paranoid|Господи, она его...~M|smirk|Два. Господь занят.'},{t:'Крикнуть: «Каин, бей!»',fx:[-1,0,1,0],r:'K|paranoid|Я?!~N|n|Каин бьёт, не глядя. Повар оседает.~K|angry|Ты меня подставила! Это ты крикнула!~M|smirk|А ударил ты. Мы квиты.'}];
+const PRO3='M|cold|Дыши. Сюда скоро придут за ужином. Заказ на столе — старейшины ждут мясо.~K|paranoid|Найдут — крюк. Не найдут — фартук.~M|smirk|Тогда фартук. Я, между прочим, работала на кухне. Раньше. В другой жизни.~N|n|Они надевают фартуки Гедеона. Шесть дней до Вознесения. Шесть ужинов.';
+const INS0='N|n|Проверка. Ничего не находят, но смотрят на ваши руки слишком долго.~',INS1='N|n|Проверка. Сестра-кладовщица роется в отходах: капли, волокна, чужая пуговица.~K|paranoid|Это не моя пуговица!~M|cold|Заткнись, дерьмо.~';
+const MO=[
+{l:'N|n|День {d}/6. Утро. В каморке пахнет ладаном и страхом.~K|paranoid|Я слышал шаги за дверью. Они знают.~M|meek|Это крыса, брат. В белых одеждах.~K|paranoid|Мы не умеем готовить людей!',o:[{t:'«Готовить буду я. Ты будешь прятать улики».',fx:[1,0,0,0],r:'K|smirk|Так бы сразу. Прятать я люблю.~M|cold|Любить не обязательно. Привыкнешь.'},{t:'«Это твоя идея — убить повара. Ты и отвечай».',fx:[-1,0,0,0],r:'K|angry|Моя?! Ты схватила кочергу!~M|smirk|Ты же любишь драматизировать.'}]},
+{l:'N|n|День {d}/6. Пророк Элиас обходит каморки с чашей чая. От него пахнет жареным луком — и чем-то слаще.~P|meek|Дети мои, вы бледны. Пост — путь к свету. Новый повар справляется?',o:[{t:'Марта: «Мы служим Свету, Пророк».',fx:[0,-1,0,1],r:'P|n|Свет вознаградит тебя, дитя.~K|smirk|«Дитя». Он смотрит на тебя, как на ужин.~M|cold|Я в курсе.'},{t:'Каин: «Гедеон заболел, но рецепт я знаю».',fx:[1,1,0,0],r:'K|smirk|Секретная вода из-под корня. Тайна предков.~P|n|Гедеон не упоминал воды. Приготовишь — попробую.~M|cold|Ты сам назначил себя главным лжецом. Нормально.'}]},
+{l:'N|n|День {d}/6. Голод стал почти приятным. Каин прячет за ремнём нож Гедеона.~K|paranoid|Мне снились крюки. Они поворачивались ко мне.~M|tired|А мне — ничего. Вот это и жутко.',o:[{t:'«Отдай нож. Тебе нельзя доверять острое».',fx:[-1,0,0,0],r:'K|angry|Ты мне не мать.~M|cold|Мать хотя бы кормила.'},{t:'«Оставь. Если что — режь первым».',fx:[1,0,0,0],r:'K|smirk|Лестно. Я думал, ты меня сдашь.~M|smirk|Рано. Ты ещё полезен.'}]},
+{l:'N|n|День {d}/6. Каин трясётся над кружкой травяного чая.~K|tired|Я спал по десять минут. Каждый раз — шаги.~M|smirk|Шаги — это старейшины. Они любят нас. Они хотят ещё.',o:[{t:'«Пей чай общины. Хоть какая-то польза от секты».',fx:[0,-1,0,0],r:'K|tired|Чай со вкусом лжи. Пью.~M|cold|Вот и умница.'},{t:'«Возьми себя в руки или я сама тебя вынесу».',fx:[-1,0,0,0],r:'K|angry|Угрожаешь?~M|cold|Предупреждаю.'}]},
+{l:'N|n|День {d}/6. Старейшины стали ласковы. Слишком. Один из них гладит Каина по голове.~K|paranoid|Они хотят, чтобы я подал себя на ужин, да? Они всё знают!~M|meek|Они хотят добавки, брат Каин.',o:[{t:'«Пообещай им особое блюдо на Вознесение».',fx:[0,-1,0,1],r:'M|smirk|Пусть ждут. Ожидание — лучшая специя.~K|paranoid|Если не получится — нас съедят первыми.'},{t:'«Тяни время. Скажи, что нужны травы».',fx:[1,0,0,0],r:'K|smirk|Умею. Врать — моё единственное хобби.~M|cold|Видела. Не подведи.'}]},
+{l:'N|n|День {d}/6. Завтра Вознесение. Вся община поёт без голоса — пустые желудки.~K|paranoid|Или мы вознесёмся, или нас вознесут.~M|cold|Тебе надо решить, чего ты хочешь, Каин.',o:[{t:'«Сегодня сжигаем всё и бежим».',fx:[1,0,0,-1],r:'K|smirk|Наконец-то разумное предложение.~M|smirk|Я умею быть разумной. Иногда.'},{t:'«Останемся. Пусть они боятся нас».',fx:[0,0,0,1],r:'K|paranoid|Ты безумна.~M|cold|Нет. Я голодна.'}]}];
+const G=['K|paranoid|«Новый повар». Они уже знают.','M|cold|Смотри, кто на кого косится. Ужин сам себя не выберет.','K|smirk|Слухи в общине съедобнее похлёбки.','M|tired|Все молятся. Никто не жуёт. Фальшь, как они есть.','K|paranoid|Они переглядываются. Выбирай быстро.','M|cold|Последний обычный ужин. Выбирай с умом.'];
+const NM=[['Брат Фома','Страж Игнатий','Брат Лазарь'],['Сестра Агата','Страж Борис','Брат Никон'],['Брат Лука','Страж Прохор','Сестра Фёкла'],['Сестра Ирма','Страж Давид','Брат Мартын'],['Брат Сила','Страж Матвей','Сестра Анфиса'],['Брат Клим','Страж Гордей','Сестра Параскева']];
+const RL=[{d:'доносчик: шепчет Пророку за лишнюю миску',r:'K|smirk|Крыса к крысам. Мой любимый заказ.~M|cold|Пригласим «на беседу о смирении».'},{d:'надзиратель: считает ваши ночные шаги',r:'M|cold|Надзиратель. Мясо жёсткое, разделка тяжёлая.~K|paranoid|И крик будет громким.'},{d:'фанатик: молится, пока другие едят',r:'K|paranoid|Фанатик... Умрёт с проповедью.~M|smirk|Подадим с тишиной.'},{d:'',r:'M|cold|Он сам заказал себе ужин. Не знаю, шутка ли.~K|paranoid|Мы не можем!~M|smirk|Мы уже можем.'}];
+const NL=[
+  'K|tired|Мясо Гедеона пахло в погребе так же. Я думал, привыкну.~M|cold|Не привыкай. Повторяй.',
+  'M|tired|Завтра Элиас спросит рецепт. Придумай.~K|smirk|Я придумываю лучше, чем готовлю. Скажу — секрет предков.',
+  'K|paranoid|Стук в стену. Слышишь? Они считают.~M|cold|Это труба. Был бы кто — уже стоял бы здесь.',
+  'M|smirk|У «повара-инквизитора» оказалась неплохая работа.~K|angry|Ты ненормальная!~M|meek|Спокойной ночи, брат Каин.',
+  'K|tired|Если выберемся — никогда не буду есть мясо.~M|cold|Ты не выберешься первым.',
+  'M|cold|Завтра Вознесение. Последняя ночь перед рассветом.~K|paranoid|Или мы вознесёмся, или нас вознесут.'
+];
+const NC=[
+  [{t:'Съесть. Голод не слушает проповедей.',fx:[0,0,0,2],r:'K|paranoid|Ты ешь?! Это же...~M|smirk|Это белок.~K|tired|...Дай половину.'},{t:'Отодвинуть тарелку. Не сегодня.',fx:[0,0,0,-1],r:'M|cold|Не хочу.~K|smirk|Чистюля.~M|tired|Так говорят все — до шести вечера.'}],
+  [{t:'Скормить Каину: пусть тоже будет замазан.',fx:[-1,0,0,1],r:'K|angry|Ты специально!~M|smirk|Теперь ты в доле. Жуй.'},{t:'Разделить поровну.',fx:[1,0,0,1],r:'K|tired|Поровну. Странное слово для нас.~M|cold|Не привыкай.'}],
+  [{t:'Выбросить в вытяжку и закурить сверху.',fx:[0,0,-1,-1],r:'M|smirk|Вытяжка любит приношения.~K|paranoid|Нас вычислят по запаху!~M|cold|Тогда не нюхай.'},{t:'Спрятать до утра: пригодится на проверке.',fx:[0,0,1,0],r:'K|paranoid|Хранить?! В каморке?!~M|cold|Надо знать, что именно мы прячем.'}],
+  [{t:'Запереть дверь на засов и молчать до рассвета.',fx:[0,0,0,1],r:'K|tired|Засов не спасёт от голосов в стенах.~M|cold|Спасёт от непрошеных гостей.'},{t:'Пересчитать запасы и проверить тесак.',fx:[1,0,0,0],r:'M|smirk|Привычка проверять лезвие — хорошая привычка.~K|paranoid|Мне от неё не легче.'}],
+  [{t:'Признаться друг другу, что уже не жалеете о погребе.',fx:[1,0,0,1],r:'K|smirk|Жалеть поздно. Осталось дожать финал.~M|cold|Вот теперь честно.'},{t:'Сделать вид, что всё это просто дурной сон.',fx:[-1,0,0,-1],r:'K|tired|Хотелось бы проснуться.~M|cold|Проснёшься. Вопрос — где.'}],
+  [{t:'Подойти к двери и прислушаться к общине.',fx:[0,1,0,0],r:'K|paranoid|Они не спят. Они ждут утра.~M|smirk|Пусть ждут. У нас свои планы.'},{t:'Сесть рядом и перевести дух перед развязкой.',fx:[1,-1,0,0],r:'K|tired|Шесть дней... Не верится.~M|cold|Доживи сначала до утра.'}]
+];
+const EN=[
+  {k:'ПЕПЕЛ',s:'Побег и поджог',l:'N|n|Ночь Вознесения. Марта поджигает склад с сеном, Каин подпирает дверь трапезной.~K|paranoid|Если мы сгорим, я тебя убью.~M|smirk|Ты побежишь первым. У тебя талант.~N|n|Они бегут по лесу, пока огонь «Света Истины» не становится единственным светом.~K|tired|Мы оба знаем, что это не конец.~M|cold|Конечно. Но сегодня мы живые.'},
+  {k:'НОВЫЙ ПРОРОК',s:'Власть над сектой',l:'N|n|Пророк Элиас лежит под простынёй. Старейшины ждут слова.~M|meek|Дети мои. Я видела Свет. Он требует... ужина.~K|smirk|Сильная проповедь. Я бы сам поверил.~N|n|С этого дня «Свет Истины» питается по-новому. Марта правит. Каин подаёт.~K|paranoid|Хозяйка, я тебя ненавижу.~M|cold|Уважаю.'},
+  {k:'КРЫСА',s:'Предательство',l:'X'},
+  {k:'РАЗДЕЛОЧНЫЙ СТОЛ',s:'Провал',l:'N|n|Двери кухни распахиваются. Старейшины, не торопясь, берут ножи.~K|paranoid|Скажи им, что это ты! Скажи!~M|cold|Мы вместе рубили. Вместе и ляжем.~N|n|В следующую пятницу в трапезной подают новый деликатес. Два фартука висят на крюке.'}
+];
+
+/* ===== ХОД ИГРЫ ===== */
+const NEW=()=>({d:1,ph:'pro',tr:5,su:2,ev:0,fa:0,hid:0,pk:0,v:'',vr:0,q:0});
+const hud=()=>{$('hl').textContent=S&&mode!='menu'&&mode!='end'?`День ${Math.min(S.d,6)}/6 · ${PH[S.ph]||''}${OB[S.ph]?' · '+OB[S.ph]:''}`:''};
+
+function resetSession(){
+  Q=[];qi=0;after=null;ch=null;CK=null;full='';tw=0;
+  $('ch').innerHTML='';$('dlg').style.display='none';$('end').style.display='none';$('note').style.display='none';
+  room=0;px=300;tx=300;cx=240;dir=1;fd=0;
+}
+
+function newGame(){resetSession();S=NEW();start();say(PRO1,()=>ask(PROC1,()=>{hud()}))}
+function start(){au();$('menu').style.display='none';mus('commune');mode='walk';hud()}
+
+function contGame(){
+  let raw=null;try{raw=localStorage.getItem('sm_save')}catch(e){}
+  if(!raw){showNote('Сохранение не найдено.');return}
+  let parsed=null;try{parsed=JSON.parse(raw)}catch(e){parsed=null}
+  if(!parsed||typeof parsed.d!='number'){showNote('Файл сохранения повреждён.');return}
+  resetSession();S={...NEW(),...parsed};start();startDay();
+}
+
+function startDay(){
+  if(S.su>=10||S.ev>=7)return endg(3);
+  S.hid=0;S.ph='morn';
+  try{localStorage.setItem('sm_save',JSON.stringify(S))}catch(e){}
+  room=0;px=300;tx=300;cx=240;mus('commune');hud();
+  let a=MO[Math.min(5,Math.max(0,S.d-1))],ins='';
+  if(S.d==4||S.d==6){if(S.ev>=4){S.su+=2;S.ev=Math.max(0,S.ev-1);ins=INS1}else ins=INS0}
+  say(a.l.replace('~','~'+ins.replace(/~$/,'~')),()=>ask(a.o,()=>{S.ph='day';mode='walk';hud()}))
+}
+
+const hs=()=>{
+  let a=[],p=S.ph;
+  if(p=='pro')a.push({r:3,x:560,l:'Погреб',f:cellar});
+  if(p=='day')a.push({r:1,x:480,l:'Трапезная',f:dayEv});
+  if(p=='eve')a.push({r:2,x:480,l:'Разделочный стол',f:cook});
+  if(p=='night')a.push({r:0,x:420,l:'Койка',f:nightEv});
+  if((p=='day'||p=='eve')&&!S.hid)a.push({r:3,x:700,l:'Спрятать улики',f:hide});
+  return a;
+};
+
+function cellar(){room=3;mus('tense');say(PRO2,()=>ask(PROC2,()=>say(PRO3,()=>{S.ph='morn';S.d=1;mus('commune');startDay()})))}
+function hide(){S.hid=1;S.ev=Math.max(0,S.ev-1);S.su=Math.max(0,S.su-1);sfx('hit');showNote('Улики подчищены.');say('K|smirk|Три тряпки, ведро хлорки, одна молитва. Чисто.~M|cold|Не хвались. Возвращайся к делам.')}
+
+function dayEv(){
+  mus('tense');
+  let nm=NM[Math.min(5,S.d-1)];
+  let o=[0,1,2].map(i=>({t:nm[i]+' — '+RL[i].d,r:RL[i].r,f:()=>{S.v=nm[i];S.vr=i}}));
+  if(S.d==6&&S.fa>=3)o.push({t:'Пророк Элиас — сам заказал «особый ужин»',r:RL[3].r,f:()=>{S.v='Пророк Элиас';S.vr=3}});
+  say('N|n|Трапезная. Белая скатерть, пустые миски, молитвенный гул на одной ноте.~'+G[Math.min(5,S.d-1)],()=>ask(o,()=>{S.ph='eve';mus('commune');hud()}))
+}
+
+/* ===== ГОТОВКА ===== */
+const SP=['Красный перец','Полынь','Ладан'],SPH=['любит, чтоб язык жгло','любит горчинку','любит, чтоб пахло церковью'],HH=['с кровью','в меру','до угля'],BD=[[.1,.3],[.4,.62],[.72,.95]],QP=['Быстрее, пока не остыл!','Ровнее! Мне дурно.','Не смотри на лицо.','Хорошо. Безумно хорошо.'];
+function cook(){
+  mus('kitchen');mode='cook';$('dlg').style.display='none';$('ch').innerHTML='';
+  let baseTime=S.vr==1?62:70;
+  CK={st:'cut',n:0,m:0,z:.5,w:.2,mk:.5,sn:((S.d*3+S.vr)%3),hn:((S.d+S.vr*2)%3),sok:0,hok:0,heat:0,hold:0,time:baseTime,maxTime:baseTime,fl:'',ft:0,q:QP[0],sv:0,to:0,rel:0};
+}
+function flash(t){CK.fl=t;CK.ft=1}
+function act(){if(mode!='cook'||!CK)return;au();if(CK.st=='cut'){let h=Math.abs(CK.mk-CK.z)<CK.w/2;if(h){sfx('hit');flash('ЧИСТО')}else{CK.m++;sfx('miss');flash('ПРОМАХ')}CK.n++;CK.q=QP[Math.min(3,CK.n)];CK.z=.2+Math.random()*.6;CK.w=Math.max(.09,.2-CK.n*.025);if(CK.n>=4){CK.st='spice';spiceUI()}}
+else if(CK.st=='heat'&&!CK.hold){CK.hold=1;CK.heat=0}}
+function rel(){if(mode=='cook'&&CK&&CK.st=='heat'&&CK.hold){CK.hold=0;let b=BD[CK.hn];CK.hok=CK.heat>=b[0]&&CK.heat<=b[1]?1:0;sfx(CK.hok?'hit':'miss');flash(CK.hok?'ПРОЖАРКА ТО!':'НЕ ТО...');CK.st='serve';CK.sv=1.5}}
+function spiceUI(){let b=$('ch');b.innerHTML='';SP.forEach((s,i)=>{let e=document.createElement('button');e.className='b';e.textContent=s;e.onclick=ev=>{ev.stopPropagation();CK.sok=i==CK.sn?1:0;b.innerHTML='';CK.st='heat';sfx('ui');flash(CK.sok?'ВКУС ПОПАЛ':'ВКУС МИМО')};b.appendChild(e)})}
+function fin(){
+  mode='walk';$('ch').innerHTML='';
+  let m=CK.m,ev=m>=3?2:m>=1?1:0,su=0;
+  if(!CK.sok){ev++;su++}if(!CK.hok){ev++;su++}if(CK.to){ev++;su++}
+  let ok=CK.sok&&CK.hok&&m<=2&&!CK.to;
+  S.q=ok?1:0;S.ev+=ev;S.su+=su;
+  if(S.vr==0)S.su+=ok?-1:1;
+  if(S.vr==1){S.ev++;S.su+=ok?-1:1}
+  if(S.vr==2){S.fa+=ok?1:0;S.su+=ok?0:1}
+  CK=null;
+  let t;
+  if(S.vr==3){if(ok){S.pk=2;t='N|n|Элиас ест молча. Потом падает лицом в тарелку. В трапезной слишком тихо.'}else{S.su+=3;t='N|n|Элиас отодвигает тарелку: «Знакомый вкус. Гедеон готовил иначе». Он смотрит на ваши фартуки.'}}
+  else t=ok?'M|smirk|Подано. {v} просили добавки.~K|tired|Не думал, что люди так хвалят то, чего не знают.':'K|paranoid|Они нюхали и переглядывались. Нас раскусят.~M|cold|Значит, готовим лучше.';
+  mus('commune');say(t,()=>{S.ph='night';hud()})
+}
+function drawCook(){
+  if(!CK)return;
+  bg(2);R(0,380,W,160,'#0a0507ee');R(30,50,330,124,'#efe7da');
+  c.fillStyle='#111';c.font='bold 20px Georgia';c.fillText('ЗАКАЗ: '+(S.v||'Повар'),42,80);
+  c.font='16px Georgia';c.fillText('Вкус: '+SPH[CK.sn],42,110);c.fillText('Прожарка: '+HH[CK.hn],42,136);c.fillText('Улик: '+S.ev,42,162);
+  R(380,30,240,12,'#222');R(380,30,240*Math.max(0,CK.time/CK.maxTime),12,CK.time<15?'#ff2a55':'#e0113f');
+  c.fillStyle='#cfc6bc';c.font='18px Georgia';c.textAlign='center';
+  let msg={cut:'Режь, когда маркер в красной зоне — ПРОБЕЛ / клик ('+CK.n+'/4)',spice:'Выбери специю',heat:CK.hold?'Отпусти в красной зоне!':'Зажми ПРОБЕЛ / палец — нагрев',serve:'Подача...'}[CK.st];
+  c.fillText(msg,480,420);c.font='italic 18px Georgia';c.fillStyle='#a89b90';c.fillText('Каин: «'+CK.q+'»',640,75);
+  if(CK.st=='cut'||CK.st=='heat'){
+    R(180,450,600,34,'#1a1013');
+    let z=CK.st=='cut'?[CK.z-CK.w/2,CK.z+CK.w/2]:BD[CK.hn];
+    c.globalAlpha=.8;R(180+z[0]*600,450,(z[1]-z[0])*600,34,'#e0113f');c.globalAlpha=1;
+    if(CK.st=='cut')R(178+CK.mk*600,444,5,46,'#fff');
+    else{R(180,450,CK.heat*600,34,'#ff7a3a66');R(178+CK.heat*600,444,4,46,'#fff')}
+    c.strokeStyle='#8a7d72';c.strokeRect(180,450,600,34);
+  }
+  if(CK.ft>0){c.globalAlpha=Math.min(1,CK.ft);c.fillStyle='#ff2a55';c.font='bold 40px Impact,sans-serif';c.fillText(CK.fl,480,330);c.globalAlpha=1}
+  c.textAlign='left';
+}
+function updCook(dt){
+  if(!CK)return;
+  if(CK.ft>0)CK.ft-=dt;
+  if(CK.st!='serve'){CK.time-=dt;if(CK.time<=0){CK.to=1;CK.hold=0;$('ch').innerHTML='';return fin()}}
+  if(CK.st=='cut')CK.mk=.5+.5*Math.sin(T*(2.4+CK.n*.5));
+  if(CK.st=='heat'&&CK.hold){CK.heat+=dt*.38;if(CK.heat>=1){CK.heat=1;rel()}}
+  if(CK.st=='serve'){CK.sv-=dt;if(CK.sv<=0)fin()}
+}
+
+/* ===== НОЧЬ / КОНЦОВКИ ===== */
+function nightEv(){
+  mus('commune');
+  let d=Math.min(6,Math.max(1,S.d)),q=S.q?'Старейшины хвалили «особую похлёбку».':'Блюдо вернулось на кухню с подозрительными вопросами.';
+  let nc=NC[d-1]||NC[0];
+  say('N|n|Ночь '+d+'/6. Каморка. На жестяной тарелке — то, что осталось от ужина для {v}. '+q+'~'+NL[d-1],()=>ask(nc,()=>{if(S.d>=6)endg();else{S.d++;startDay()}}))
+}
+
+function endg(f){
+  let k=f!=null?f:(S.su+S.ev*.7>=9||S.su>=10||S.ev>=7)?3:(S.pk==2&&S.fa>=4&&S.tr>=4)?1:S.tr<=4?2:0;
+  let l=EN[k].l;
+  if(k==2){
+    l=S.fa<3
+      ?'N|n|Каин сдаёт Марту первым. Он кричит так, будто всю жизнь репетировал.~K|paranoid|Это она! Это всё она! Я только подавал!~M|cold|Крыса. Я знала.~N|n|Пророк кивает. Каина награждают фартуком. Марта висит в погребе, а Каин ест молча.'
+      :'N|n|Марта сдаёт Каина первой. Она улыбается, как святая.~M|meek|Он признался мне во всём. Мне так жаль, Пророк.~K|angry|Сука! Мы же вместе!~N|n|Марту награждают фартуком. Каин висит в погребе. Она солит блюдо без жалости.';
+  }
+  try{
+    let a=JSON.parse(localStorage.getItem('sm_end')||'[]');
+    if(!Array.isArray(a))a=[];
+    if(!a.includes(k))a.push(k);
+    localStorage.setItem('sm_end',JSON.stringify(a));
+    seen=a;
+    localStorage.removeItem('sm_save');
+  }catch(e){}
+  S.ph='end';room=[0,1,3,2][k];hud();
+  mus('end');sfx('end');
+  say('N|n|День 7. Вознесение.~'+l,()=>{
+    mode='end';$('dlg').style.display='none';$('ch').innerHTML='';
+    $('et').textContent=EN[k].k;
+    $('es').innerHTML='Концовка: '+EN[k].s+'<br>Открыто концовок: '+seen.length+' из 4';
+    $('end').style.display='flex';
+  });
+}
+
+/* ===== МЕНЮ ===== */
+const POP={
+  w:'<b>Предупреждение.</b><br>Игра для взрослых: убийство, каннибализм (без графических подробностей), мат, сатира на религиозные секты, психологический террор. Все персонажи вымышлены. Выбор делается не кнопками-подсказками, а репликами и поступками: последствия придётся чувствовать.',
+  a:'<b>СВЯТОЕ МЯСО</b><br>Хоррор-комикс на HTML5, 6 дней, 4 концовки. Ходьба: ← → / A D или клик по сцене. Осмотр: E или кнопка вверху. Диалог: клик / Пробел. Готовка: Пробел или клик/касание. Полный экран: F. Двери открываются, если подойти к краю комнаты.'
+};
+function pop(t){let p=$('pop');if(t){$('pt').innerHTML=POP[t];p.style.display='flex'}else{p.style.display='none';try{localStorage.setItem('sm_w','1')}catch(e){}}}
+function hasSave(){try{let v=localStorage.getItem('sm_save');return !!(v&&JSON.parse(v)?.d)}catch(e){return false}}
+function menu(){
+  resetSession();mode='menu';mus('menu');$('menu').style.display='flex';hud();
+  let sv=hasSave();$('mb').innerHTML='';
+  [['Новая игра',()=>newGame()],['Продолжить',contGame,!sv],['Музыка / Звук',()=>$('snd').click()],['О проекте',()=>pop('a')],['Предупреждение',()=>pop('w')]].forEach(a=>{
+    let b=document.createElement('button');b.className='b';b.textContent=a[0];b.disabled=!!a[2];
+    b.onclick=()=>{au();sfx('ui');a[1]()};$('mb').appendChild(b);
+  });
+}
+
+/* ===== ЦИКЛ ===== */
+function pt(e){let r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W}
+cv.addEventListener('pointerdown',e=>{
+  au();
+  if(mode=='walk'){
+    let x=pt(e);tx=x;
+    hs().forEach(h=>{if(h.r==room&&Math.abs(x-h.x)<36&&Math.abs(px-h.x)<85)h.f()});
+  }else if(mode=='cook')act();
+});
+cv.addEventListener('pointerup',rel);cv.addEventListener('pointerleave',rel);
+addEventListener('keydown',e=>{
+  keys[e.code]=1;au();
+  if(e.code=='KeyF'){e.preventDefault();$('fs').click()}
+  else if(e.code=='KeyE'&&mode=='walk'){inspectHere()}
+  else if(e.code=='Space'||e.code=='Enter'){e.preventDefault();if(mode=='dlg')adv();else if(mode=='cook'&&!e.repeat)act()}
+});
+addEventListener('keyup',e=>{keys[e.code]=0;if(e.code=='Space')rel()});
+
+let last=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  let dt=Math.min(.05,(t-last)/1000);last=t;T+=dt;
+  if(noteT>0){noteT-=dt;if(noteT<=0)$('note').style.display='none'}
+  if(mode=='menu'){menuScene();return}
+  if(mode=='dlg'&&tw<full.length){tw+=dt*55;$('tx').textContent=full.slice(0,tw|0)}else if(mode=='dlg')$('tx').textContent=full;
+  if(mode=='walk'){
+    let mv=0,sp=230*dt;
+    if(keys.ArrowLeft||keys.KeyA){px-=sp;tx=px;mv=1;dir=-1}
+    else if(keys.ArrowRight||keys.KeyD){px+=sp;tx=px;mv=1;dir=1}
+    else if(Math.abs(tx-px)>4){dir=tx>px?1:-1;px+=dir*Math.min(sp,Math.abs(tx-px));mv=1}
+    if(px<30&&room>0){room--;px=900;tx=px;cx=px-60;fd=1;sfx('door')}
+    else if(px>930&&room<3){room++;px=60;tx=px;cx=px+60;fd=1;sfx('door')}
+    px=Math.max(25,Math.min(935,px));cx+=(px-dir*70-cx)*dt*3;
+    bg(room);doors();
+    hs().forEach(h=>{
+      if(h.r!=room)return;
+      let p=.5+.5*Math.sin(T*4);
+      c.fillStyle='#e0113f';c.beginPath();c.moveTo(h.x,330-p*8);c.lineTo(h.x+10,342-p*8);c.lineTo(h.x,354-p*8);c.lineTo(h.x-10,342-p*8);c.fill();
+      c.fillStyle='#f4eee6';c.font='16px Georgia';c.textAlign='center';c.fillText(h.l,h.x,318);c.textAlign='left';
+      if(Math.abs(px-h.x)<40&&mode=='walk'){tx=px;h.f()}
     });
+    fig(cx,470,'K',mv&&1,cx<px?1:-1);fig(px,478,'M',mv,dir);vig();
+  }
+  else if(mode=='dlg'){bg(room);doors();bust('M',eM,230,195,1.1,spk=='M');bust('K',eK,730,195,1.1,spk=='K');vig()}
+  else if(mode=='cook'){updCook(dt);if(mode=='cook'){drawCook();fig(300,470,'K',0,1);vig()}}
+  else if(mode=='end'){bg(room);vig()}
+  if(fd>0){fd-=dt*3;c.fillStyle='rgba(0,0,0,'+Math.max(0,fd)+')';c.fillRect(0,0,W,H)}
+  hud();
+}
 
-    el.btnHeatToggle.onclick = () => {
-      soundEngine.playFx(480);
-      kitchenState.heating = !kitchenState.heating;
-      el.btnHeatToggle.textContent = kitchenState.heating ? "Снять с огня" : "Включить огонь";
-      refreshServeCard();
-    };
-
-    el.btnServeDish.onclick = () => {
-      if (!kitchenState.active) return;
-      const ok =
-        kitchenState.cutsDone >= 2 &&
-        kitchenState.heatVal >= 70 &&
-        kitchenState.heatVal <= 90 &&
-        kitchenState.selectedSpice === kitchenState.requiredSpice;
-
-      if (ok) {
-        completeKitchenShift(true, "Ужин отправлен в зал. Старейшины не заметили подвоха.");
-      } else {
-        completeKitchenShift(false, "Блюдо ушло в зал с огрехами — проверь ночную сцену и следи за подозрением.");
-      }
-    };
-
-    function completeKitchenShift(success, msg) {
-      kitchenState.active = false;
-      kitchenState.heating = false;
-      clearInterval(kitchenState.intervalId);
-      cancelAnimationFrame(kitchenState.animId);
-
-      if (success) {
-        soundEngine.playFx(760, "triangle", 0.14);
-        state.suspicion -= 6;
-        state.evidence = Math.max(0, state.evidence - 8);
-        state.bond += 5;
-      } else {
-        soundEngine.playFx(160, "sawtooth", 0.18);
-        state.evidence += 14;
-        state.suspicion += 6;
-      }
-      updateHud();
-      el.cookStatusLine.textContent = msg;
-
-      setTimeout(() => {
-        el.cookOverlay.classList.add("hidden");
-        if (state.suspicion >= 100) {
-          finishStory(
-            "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
-            "Подозрения достигли предела. Скрыться больше не удалось."
-          );
-        } else {
-          state.phase = "night";
-          renderCurrentStory();
-        }
-      }, 1000);
-    }
-
-    // ==================== ЧЕТЫРЕ КОНЦОВКИ ====================
-    function evaluateEnding() {
-      if (state.suspicion >= 75 || state.evidence >= 45) {
-        finishStory(
-          "КОНЦОВКА IV: РАЗДЕЛОЧНЫЙ СТОЛ",
-          "Улики и промахи сложились в единую картину. Старейшины и Пророк закрыли двери — в седьмое утро на столе оказались вы."
-        );
-      } else if (state.bond < 35) {
-        finishStory(
-          "КОНЦОВКА III: ТАЙНАЯ ВЕЧЕРЯ",
-          "Доверие между Мартой и Каином лопнуло в шаге от финала. В последнюю ночь делить тайну стало смертельно опасно — один предал другого."
-        );
-      } else if (state.appetite >= 65 && state.bond >= 55) {
-        finishStory(
-          "КОНЦОВКА II: НОВЫЕ ПАСТЫРИ",
-          "Вы приняли правила «святого мяса» и переиграли общину изнутри. Верхушка пала, а Марта и Каин заняли их место за главным столом."
-        );
-      } else {
-        finishStory(
-          "КОНЦОВКА I: ПОБЕГ И ПОДЖОГ",
-          "Шесть дней прошли на лезвии ножа. Вы не дали общине сломить себя до конца, оставили за спиной огонь и ушли прочь."
-        );
-      }
-    }
-
-    function finishStory(title, text) {
-      localStorage.removeItem(SAVE_KEY);
-      refreshContinue();
-      el.endTitle.textContent = title;
-      el.endBody.textContent = text;
-      el.endOverlay.classList.remove("hidden");
-    }
-
-    // ==================== ПЛОТНЫЕ СЦЕНЫ ЛОКАЦИЙ И ДВИЖЕНИЕ ====================
-    function drawRunner(x, y, coatColor, tieColor, tag) {
-      ctx.fillStyle = "rgba(0,0,0,0.6)";
-      ctx.beginPath();
-      ctx.ellipse(x, y + 14, 12, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#241f2e";
-      ctx.fillRect(x - 6, y + 6, 4, 9);
-      ctx.fillRect(x + 2, y + 6, 4, 9);
-
-      ctx.fillStyle = coatColor;
-      ctx.fillRect(x - 8, y - 5, 16, 12);
-
-      ctx.fillStyle = tieColor;
-      ctx.fillRect(x - 2, y - 4, 4, 8);
-
-      ctx.fillStyle = "#efeae0";
-      ctx.fillRect(x - 7, y - 17, 14, 12);
-
-      ctx.fillStyle = "#efeae0";
-      ctx.font = "10px Courier New";
-      ctx.fillText(tag, x - 3, y - 21);
-    }
-
-    function renderSceneCanvas() {
-      const r = ROOM_MAP[state.room];
-      ctx.fillStyle = r.bg;
-      ctx.fillRect(0, 0, el.canvas.width, el.canvas.height);
-
-      // Верхняя стена и окна/крюки/свечи
-      ctx.fillStyle = "#0b0a0e";
-      ctx.fillRect(0, 0, el.canvas.width, 86);
-      ctx.strokeStyle = "#2d2638";
-      ctx.beginPath();
-      ctx.moveTo(0, 86);
-      ctx.lineTo(el.canvas.width, 86);
-      ctx.stroke();
-
-      // Декоративные свечи / акценты
-      [130, 300, 470].forEach((cx) => {
-        ctx.fillStyle = "#efeae0";
-        ctx.fillRect(cx - 2, 54, 4, 16);
-        ctx.fillStyle = "#c91834";
-        ctx.beginPath();
-        ctx.arc(cx, 49, 4, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Центральный объект комнаты
-      ctx.fillStyle = "#1d1924";
-      ctx.fillRect(r.prop.x, r.prop.y, r.prop.w, r.prop.h);
-      ctx.strokeStyle = "#c91834";
-      ctx.strokeRect(r.prop.x, r.prop.y, r.prop.w, r.prop.h);
-
-      ctx.fillStyle = "#efeae0";
-      ctx.font = "11px Courier New";
-      ctx.fillText(r.prop.label, r.prop.x + 10, r.prop.y + 30);
-
-      // Двери между комнатами
-      r.doors.forEach((d) => {
-        ctx.fillStyle = "rgba(201, 24, 52, 0.28)";
-        ctx.fillRect(d.x, d.y, d.w, d.h);
-        ctx.strokeStyle = "#ff2749";
-        ctx.strokeRect(d.x, d.y, d.w, d.h);
-
-        ctx.fillStyle = "#efeae0";
-        ctx.font = "11px Courier New";
-        const lx = d.x > 480 ? d.x - 102 : d.x + d.w + 8;
-        const ly = d.y + d.h / 2 + 4;
-        ctx.fillText(d.label, clamp(lx, 24, el.canvas.width - 130), clamp(ly, 34, el.canvas.height - 20));
-      });
-
-      ctx.fillStyle = "#9f97a6";
-      ctx.font = "11px Courier New";
-      ctx.fillText(`[ ${r.name} ]`, 22, 24);
-
-      drawRunner(state.marta.x, state.marta.y, "#17141d", "#c91834", "М");
-      drawRunner(state.cain.x, state.cain.y, "#e7e2d8", "#c91834", "К");
-    }
-
-    function checkDoors() {
-      if (state.doorCooldown > 0) {
-        state.doorCooldown -= 1;
-        return;
-      }
-      const r = ROOM_MAP[state.room];
-      for (const d of r.doors) {
-        const hitX = state.marta.x + 10 > d.x && state.marta.x - 10 < d.x + d.w;
-        const hitY = state.marta.y + 14 > d.y && state.marta.y - 14 < d.y + d.h;
-        if (hitX && hitY) {
-          soundEngine.playFx(410, "triangle", 0.09);
-          state.room = d.to;
-          state.marta.x = d.spawnX;
-          state.marta.y = d.spawnY;
-          state.cain.x = d.spawnX - 28;
-          state.cain.y = d.spawnY + 6;
-          state.doorCooldown = 28;
-          el.roomPrompt.textContent = `Комната: ${ROOM_MAP[state.room].name} · Нажми E для осмотра`;
-          renderCurrentStory();
-          break;
-        }
-      }
-    }
-
-    function inspectRoom() {
-      const r = ROOM_MAP[state.room];
-      soundEngine.playFx(520);
-      el.roomPrompt.textContent = `${r.prop.label}: ${r.prop.info}`;
-    }
-
-    function loop() {
-      const spd = 3.3;
-      if (state.keys["KeyW"] || state.keys["ArrowUp"]) state.marta.y -= spd;
-      if (state.keys["KeyS"] || state.keys["ArrowDown"]) state.marta.y += spd;
-      if (state.keys["KeyA"] || state.keys["ArrowLeft"]) state.marta.x -= spd;
-      if (state.keys["KeyD"] || state.keys["ArrowRight"]) state.marta.x += spd;
-
-      state.marta.x = clamp(state.marta.x, 24, el.canvas.width - 24);
-      state.marta.y = clamp(state.marta.y, 95, el.canvas.height - 24);
-
-      state.cain.x += (state.marta.x - 38 - state.cain.x) * 0.07;
-      state.cain.y += (state.marta.y + 5 - state.cain.y) * 0.07;
-
-      checkDoors();
-      renderSceneCanvas();
-      requestAnimationFrame(loop);
-    }
-
-    function enterGame() {
-      el.titleScreen.classList.remove("active");
-      el.gameScreen.classList.add("active");
-      renderCurrentStory();
-    }
-
-    function enterTitle() {
-      el.gameScreen.classList.remove("active");
-      el.titleScreen.classList.add("active");
-      syncAudioTheme();
-    }
-
-    // Меню и события
-    el.menuCainSlot.innerHTML = createCainSVG("panic", "");
-    el.menuMartaSlot.innerHTML = createMarthaSVG("smirk", "alt");
-
-    el.menuNewGame.onclick = () => {
-      soundEngine.playFx(600);
-      state.mode = "prologue";
-      state.prologueIdx = 0;
-      state.dayIdx = 0;
-      state.phase = "morning";
-      state.suspicion = 15;
-      state.bond = 50;
-      state.appetite = 20;
-      state.evidence = 0;
-      state.selectedVictim = VICTIM_POOL[0];
-      state.room = "cell";
-      state.marta = { x: 150, y: 185 };
-      state.cain = { x: 112, y: 192 };
-      enterGame();
-    };
-
-    el.menuContinue.onclick = () => {
-      soundEngine.playFx(580);
-      if (loadGame()) enterGame();
-    };
-
-    el.menuAudio.onclick = () => {
-      soundEngine.playFx(500);
-      el.audioOverlay.classList.remove("hidden");
-    };
-
-    el.closeAudioBtn.onclick = () => {
-      soundEngine.playFx(420);
-      el.audioOverlay.classList.add("hidden");
-    };
-
-    el.volSlider.oninput = (e) => soundEngine.setVolume(Number(e.target.value));
-
-    function updateMuteLabels() {
-      el.toggleMuteBtn.textContent = soundEngine.muted ? "Выключено" : "Включено";
-      el.quickAudioBtn.textContent = soundEngine.muted ? "Звук: ВЫКЛ" : "Звук: ВКЛ";
-    }
-
-    el.toggleMuteBtn.onclick = () => {
-      soundEngine.init();
-      soundEngine.setMuted(!soundEngine.muted);
-      updateMuteLabels();
-    };
-
-    el.quickAudioBtn.onclick = () => {
-      soundEngine.init();
-      soundEngine.setMuted(!soundEngine.muted);
-      updateMuteLabels();
-    };
-
-    el.menuAbout.onclick = () => {
-      soundEngine.playFx(500);
-      el.infoTitle.innerHTML = `О ПРОЕКТЕ // <span>СВЯТОЕ МЯСО</span>`;
-      el.infoBody.textContent =
-        "Психологический триллер о шестидневном цикле в общине «Свет Истины»: ночной пролог до убийства повара, выбор жертвы днём, смена на кухне, ночные перепалки Марты и Каина и четыре финала.";
-      el.infoOverlay.classList.remove("hidden");
-    };
-
-    el.menuWarning.onclick = () => {
-      soundEngine.playFx(500);
-      el.infoTitle.innerHTML = `ПРЕДУПРЕЖДЕНИЕ // <span>ТЕМЫ</span>`;
-      el.infoBody.textContent =
-        "Мрачный сеттинг, культ, насилие, моральное разложение, резкий тон диалогов и тревожный звук.";
-      el.infoOverlay.classList.remove("hidden");
-    };
-
-    el.closeInfoBtn.onclick = () => {
-      soundEngine.playFx(420);
-      el.infoOverlay.classList.add("hidden");
-    };
-
-    el.backToMenuBtn.onclick = () => {
-      soundEngine.playFx(400);
-      enterTitle();
-    };
-
-    el.inspectBtn.onclick = inspectRoom;
-
-    el.restartFromEndBtn.onclick = () => {
-      soundEngine.playFx(600);
-      el.endOverlay.classList.add("hidden");
-      el.menuNewGame.click();
-    };
-
-    window.addEventListener("keydown", (e) => {
-      state.keys[e.code] = true;
-      if (e.code === "KeyE" && el.gameScreen.classList.contains("active")) {
-        inspectRoom();
-      }
-    });
-
-    window.addEventListener("keyup", (e) => {
-      state.keys[e.code] = false;
-    });
-
-    el.canvas.addEventListener("click", (e) => {
-      const rect = el.canvas.getBoundingClientRect();
-      const sx = el.canvas.width / rect.width;
-      const sy = el.canvas.height / rect.height;
-      state.marta.x = clamp((e.clientX - rect.left) * sx, 24, el.canvas.width - 24);
-      state.marta.y = clamp((e.clientY - rect.top) * sy, 95, el.canvas.height - 24);
-    });
-
-    refreshContinue();
-    updateMuteLabels();
-    loop();
-  </script>
-</body>
-</html>
+try{seen=JSON.parse(localStorage.getItem('sm_end')||'[]');if(!Array.isArray(seen))seen=[]}catch(e){seen=[]}
+menu();requestAnimationFrame(loop);try{if(!localStorage.getItem('sm_w'))pop('w')}catch(e){}
+</script></body></html>
