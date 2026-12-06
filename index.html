@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СВЯТОЕ МЯСО</title>
+  <title>СВЯТОЕ МЯСО — 6 дней</title>
   <style>
     :root {
-      --bg: #080709;
-      --surface: #110f14;
-      --surface-2: #17141c;
+      --bg: #070608;
+      --surface: #100e14;
+      --surface-2: #16131c;
       --bone: #efeae0;
-      --muted: #9e97a3;
+      --muted: #9f97a6;
       --crimson: #c91834;
-      --crimson-bright: #ff2446;
-      --crimson-glow: rgba(201, 24, 52, 0.32);
-      --border: #332c3d;
+      --crimson-bright: #ff2749;
+      --crimson-glow: rgba(201, 24, 52, 0.35);
+      --border: #342c40;
     }
 
     * {
@@ -37,11 +37,11 @@
 
     .shell {
       width: 100%;
-      max-width: 1040px;
-      min-height: 620px;
+      max-width: 1100px;
+      min-height: 670px;
       background: var(--surface);
       border: 2px solid var(--border);
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.95), inset 0 0 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.95), inset 0 0 36px rgba(0, 0, 0, 0.7);
       position: relative;
       overflow: hidden;
     }
@@ -49,7 +49,7 @@
     .screen {
       display: none;
       width: 100%;
-      min-height: 620px;
+      min-height: 670px;
       position: relative;
     }
 
@@ -58,10 +58,10 @@
       flex-direction: column;
     }
 
-    /* ==================== ГЛАВНОЕ МЕНЮ В СТИЛЕ РЕФЕРЕНСА ==================== */
+    /* ==================== ГЛАВНОЕ МЕНЮ ==================== */
     .title-screen {
       background:
-        radial-gradient(circle at 50% 42%, rgba(160, 18, 40, 0.24), transparent 60%),
+        radial-gradient(circle at 50% 42%, rgba(175, 18, 42, 0.26), transparent 62%),
         repeating-linear-gradient(
           90deg,
           rgba(255, 255, 255, 0.015) 0px,
@@ -69,7 +69,7 @@
           transparent 2px,
           transparent 14px
         ),
-        linear-gradient(180deg, #160c0e 0%, #09080b 55%, #12080a 100%);
+        linear-gradient(180deg, #170b0d 0%, #09080c 55%, #120709 100%);
       justify-content: space-between;
       padding: 18px 20px 14px;
     }
@@ -82,13 +82,13 @@
 
     .game-logo {
       margin: 0;
-      font-size: clamp(32px, 5.4vw, 54px);
+      font-size: clamp(32px, 5.5vw, 56px);
       font-weight: 900;
       letter-spacing: 6px;
       color: var(--crimson);
       text-shadow:
         0 2px 0 #3b050e,
-        0 0 18px rgba(201, 24, 52, 0.55),
+        0 0 20px rgba(201, 24, 52, 0.6),
         3px 3px 0 #050406;
       transform: skewX(-4deg) rotate(-1deg);
     }
@@ -131,12 +131,12 @@
 
     .shrine-pillar {
       position: absolute;
-      width: 130px;
-      height: 290px;
-      background: linear-gradient(180deg, #18141d 0%, #070609 100%);
-      border: 2px solid #2b2435;
+      width: 132px;
+      height: 295px;
+      background: linear-gradient(180deg, #191520 0%, #070609 100%);
+      border: 2px solid #2d2538;
       clip-path: polygon(22% 0%, 78% 0%, 100% 24%, 92% 100%, 8% 100%, 0% 24%);
-      opacity: 0.72;
+      opacity: 0.75;
       z-index: 1;
     }
 
@@ -145,8 +145,8 @@
       top: 72px;
       width: 54px;
       height: 68px;
-      border: 2px solid #4c4359;
-      background: rgba(201, 24, 52, 0.08);
+      border: 2px solid #524861;
+      background: rgba(201, 24, 52, 0.1);
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
@@ -160,10 +160,10 @@
     .menu-box {
       position: relative;
       z-index: 5;
-      width: 224px;
-      background: rgba(14, 12, 18, 0.9);
-      border: 2px solid #6b6278;
-      box-shadow: 0 0 28px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(239, 234, 224, 0.14);
+      width: 232px;
+      background: rgba(13, 11, 17, 0.93);
+      border: 2px solid #6f657d;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(239, 234, 224, 0.14);
       padding: 10px 8px;
       display: flex;
       flex-direction: column;
@@ -191,7 +191,7 @@
     }
 
     .menu-item:disabled {
-      color: #5c5664;
+      color: #5d5666;
       cursor: not-allowed;
     }
 
@@ -203,32 +203,31 @@
       padding-top: 6px;
     }
 
-    /* Анимации персонажей */
-    @keyframes breatheSlow {
+    @keyframes breathe {
       0%, 100% { transform: translateY(0px) scaleY(1); }
       50% { transform: translateY(-4px) scaleY(1.012); }
     }
 
-    @keyframes twitchEdge {
+    @keyframes twitch {
       0%, 92%, 100% { transform: translate(0, 0) rotate(0deg); }
-      94% { transform: translate(-1.5px, 1px) rotate(-0.4deg); }
-      96% { transform: translate(1.5px, -1px) rotate(0.4deg); }
+      94% { transform: translate(-1.5px, 1px) rotate(-0.45deg); }
+      96% { transform: translate(1.5px, -1px) rotate(0.45deg); }
       98% { transform: translate(0, 1px) rotate(0deg); }
     }
 
-    .anim-char {
+    .char-anim {
       transform-origin: bottom center;
-      animation: breatheSlow 3.4s ease-in-out infinite, twitchEdge 6.5s infinite;
+      animation: breathe 3.4s ease-in-out infinite, twitch 6.2s infinite;
     }
 
-    .anim-char.alt {
-      animation-delay: -1.6s, -2.8s;
+    .char-anim.alt {
+      animation-delay: -1.5s, -2.6s;
     }
 
     /* ==================== ИГРОВОЙ ЭКРАН ==================== */
     .hud {
       display: grid;
-      grid-template-columns: 1.2fr auto 1.2fr;
+      grid-template-columns: 1.35fr auto 1.25fr;
       align-items: center;
       gap: 10px;
       padding: 10px 16px;
@@ -259,10 +258,10 @@
     }
 
     .bar {
-      width: 74px;
+      width: 72px;
       height: 10px;
       background: #1b1822;
-      border: 1px solid #3d364a;
+      border: 1px solid #3e364c;
     }
 
     .bar-fill {
@@ -277,12 +276,12 @@
     .play-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 205px 1fr 205px;
-      min-height: 360px;
+      grid-template-columns: 210px 1fr 210px;
+      min-height: 350px;
     }
 
     .side-panel {
-      background: #0d0c11;
+      background: #0c0b10;
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -297,10 +296,10 @@
     }
 
     .portrait-card {
-      width: 180px;
-      height: 235px;
-      background: #131118;
-      border: 1px solid #322c3d;
+      width: 184px;
+      height: 238px;
+      background: #121018;
+      border: 1px solid #332c3f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,13 +309,14 @@
 
     .portrait-card.speaking {
       border-color: var(--crimson);
-      box-shadow: 0 0 20px var(--crimson-glow);
+      box-shadow: 0 0 22px var(--crimson-glow);
     }
 
-    .portrait-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .mood-badge {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
     }
 
     .speaker-label {
@@ -333,12 +333,12 @@
     .map-col {
       display: flex;
       flex-direction: column;
-      background: #0a090d;
+      background: #09080c;
     }
 
     canvas#mapCanvas {
       width: 100%;
-      height: 320px;
+      height: 330px;
       display: block;
       cursor: pointer;
     }
@@ -348,39 +348,46 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      background: #0e0d13;
+      padding: 7px 12px;
+      background: #0d0c12;
       border-top: 1px solid var(--border);
       font-size: 11px;
-      flex-wrap: wrap;
-    }
-
-    .loc-buttons {
-      display: flex;
-      gap: 6px;
       flex-wrap: wrap;
     }
 
     button.small-btn {
       background: #16141d;
       color: var(--bone);
-      border: 1px solid #363044;
+      border: 1px solid #383247;
       padding: 4px 9px;
       font-family: inherit;
       font-size: 11px;
       cursor: pointer;
     }
 
-    button.small-btn.active,
     button.small-btn:hover {
       border-color: var(--crimson);
       background: rgba(201, 24, 52, 0.22);
     }
 
-    .dialog-panel {
-      background: var(--surface-2);
+    /* ==================== КОМИКС-ДИАЛОГ ==================== */
+    .comic-panel {
+      background:
+        linear-gradient(180deg, #17141d 0%, #110f16 100%);
       border-top: 2px solid var(--border);
       padding: 14px 18px 18px;
+      position: relative;
+    }
+
+    .comic-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+      opacity: 0.55;
     }
 
     .phase-row {
@@ -390,20 +397,31 @@
       color: var(--crimson);
       letter-spacing: 1px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .who-spoke {
-      font-size: 15px;
+      display: inline-block;
+      font-size: 13px;
       font-weight: bold;
-      margin-bottom: 6px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      background: rgba(201, 24, 52, 0.16);
+      border-left: 3px solid var(--crimson);
+      color: var(--bone);
+      margin-bottom: 8px;
     }
 
     .speech {
       font-size: 14px;
-      line-height: 1.55;
-      color: #e8e3d9;
-      min-height: 60px;
+      line-height: 1.58;
+      color: #ede8df;
+      min-height: 64px;
       margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(239, 234, 224, 0.14);
     }
 
     .options {
@@ -414,27 +432,33 @@
 
     button.opt-btn {
       text-align: left;
-      background: #110f16;
+      background: #100e15;
       color: var(--bone);
-      border: 1px solid #383246;
+      border: 1px solid #393248;
       padding: 10px 14px;
       font-family: inherit;
       font-size: 13px;
+      line-height: 1.4;
       cursor: pointer;
       transition: all 0.14s ease;
     }
 
-    button.opt-btn:hover {
+    button.opt-btn:hover:not(:disabled) {
       border-color: var(--crimson);
-      background: rgba(201, 24, 52, 0.22);
+      background: rgba(201, 24, 52, 0.24);
       padding-left: 18px;
     }
 
-    /* Модалки */
+    button.opt-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ==================== КУХНЯ И МОДАЛКИ ==================== */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 4, 7, 0.92);
+      background: rgba(5, 4, 7, 0.93);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -448,14 +472,15 @@
 
     .box {
       width: 100%;
-      max-width: 540px;
+      max-width: 700px;
       background: var(--surface);
       border: 2px solid var(--crimson);
-      padding: 22px;
+      padding: 20px;
+      box-shadow: 0 0 44px rgba(0, 0, 0, 0.92);
     }
 
     .box h2 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 19px;
       letter-spacing: 2px;
     }
@@ -466,33 +491,109 @@
 
     .box p {
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: #ddd8ce;
+      margin: 6px 0;
     }
 
-    .cook-row {
+    .kitchen-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d0c11;
+      border: 1px solid #322c3d;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kitchen-stations {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
-    .cook-tile {
-      background: #16141d;
-      border: 1px solid #393347;
-      padding: 12px 8px;
-      text-align: center;
+    .station-card {
+      background: #15131c;
+      border: 1px solid #383246;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .station-card.active-station {
+      border-color: var(--crimson);
+      box-shadow: inset 0 0 14px rgba(201, 24, 52, 0.16);
+    }
+
+    .station-title {
       font-size: 12px;
+      font-weight: bold;
+      color: var(--bone);
+      letter-spacing: 1px;
+    }
+
+    .station-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .timing-track {
+      width: 100%;
+      height: 16px;
+      background: #0c0b10;
+      border: 1px solid #484058;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timing-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 36%;
+      width: 28%;
+      background: rgba(201, 24, 52, 0.38);
+      border-left: 1px solid var(--crimson);
+      border-right: 1px solid var(--crimson);
+    }
+
+    .timing-cursor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--bone);
+      left: 0%;
+    }
+
+    .spice-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .spice-btn {
+      flex: 1;
+      background: #100e15;
+      color: var(--bone);
+      border: 1px solid #3a3448;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 11px;
       cursor: pointer;
     }
 
-    .cook-tile:hover {
+    .spice-btn:hover,
+    .spice-btn.selected {
       border-color: var(--crimson);
-    }
-
-    .cook-tile.done {
-      border-color: var(--bone);
-      background: #25212f;
+      background: rgba(201, 24, 52, 0.25);
     }
 
     .sound-row {
@@ -531,6 +632,9 @@
       .meters {
         justify-content: center;
       }
+      .kitchen-stations {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -540,7 +644,7 @@
     <section class="screen title-screen active" id="titleScreen">
       <div class="menu-header">
         <h1 class="game-logo">СВЯТОЕ МЯСО</h1>
-        <div class="game-sub">ШЕСТИДНЕВНЫЙ ЦИКЛ · КУХНЯ ОБЩИНЫ</div>
+        <div class="game-sub">ОБЩИНА «СВЕТ ИСТИНЫ» · 6 ДНЕЙ НА КУХНЕ</div>
       </div>
 
       <div class="menu-stage">
@@ -565,14 +669,14 @@
       </div>
 
       <div class="menu-footer">
-        Кликни по любому пункту меню — включится саундтрек · Марта и Каин ждут смену
+        WASD / Стрелки / Клик по сцене · E — осмотр · Двери связывают Каморку, Трапезную, Кухню и Погреб
       </div>
     </section>
 
     <!-- ==================== ЭКРАН 2: ИГРА ==================== -->
     <section class="screen" id="gameScreen">
       <div class="hud">
-        <div id="hudStatus">ДЕНЬ 1/6 · УТРО · КУХНЯ</div>
+        <div id="hudStatus">ПРОЛОГ · КАМОРКА</div>
         <div class="hud-brand" id="backToMenuBtn" title="В главное меню">СВЯТОЕ МЯСО</div>
         <div class="meters">
           <div class="meter-box">
@@ -589,55 +693,101 @@
       <div class="play-grid">
         <div class="side-panel">
           <div class="portrait-card speaking" id="gameMartaCard"></div>
+          <div class="mood-badge" id="martaMoodLabel">притворная кротость</div>
           <div class="speaker-label speaking" id="gameMartaLabel">МАРТА</div>
         </div>
 
         <div class="map-col">
-          <canvas id="mapCanvas" width="590" height="320"></canvas>
+          <canvas id="mapCanvas" width="600" height="330"></canvas>
           <div class="map-controls">
-            <div class="loc-buttons">
-              <button class="small-btn active" data-room="kitchen">Кухня</button>
-              <button class="small-btn" data-room="hall">Трапезная</button>
-              <button class="small-btn" data-room="cell">Каморка</button>
+            <span id="roomPrompt" style="color: var(--bone);">Подойди к двери в сцене, чтобы перейти в другую комнату</span>
+            <div style="display:flex; gap:6px;">
+              <button class="small-btn" id="inspectBtn">Осмотреть [E]</button>
               <button class="small-btn" id="quickAudioBtn">Звук: ВКЛ</button>
             </div>
-            <span style="color: var(--muted);">WASD / Стрелки / Клик</span>
           </div>
         </div>
 
         <div class="side-panel right">
           <div class="portrait-card" id="gameCainCard"></div>
+          <div class="mood-badge" id="cainMoodLabel">паранойя</div>
           <div class="speaker-label" id="gameCainLabel">КАИН</div>
         </div>
       </div>
 
-      <div class="dialog-panel">
+      <div class="comic-panel">
         <div class="phase-row">
-          <span id="phaseTitle">ДЕНЬ 1 — УТРО</span>
-          <span id="saveTag">АВТОСОХРАНЕНИЕ АКТИВНО</span>
+          <span id="phaseTitle">ПРОЛОГ — ВЕЛИКИЙ ПОСТ</span>
+          <span id="objectiveTag">ЦЕЛЬ: ПРОБРАТЬСЯ НА КУХНЮ ЧЕРЕЗ ДВЕРИ</span>
         </div>
-        <div class="who-spoke" id="whoSpoke">Марта</div>
+        <div class="who-spoke" id="whoSpoke">Каин</div>
         <div class="speech" id="speechText"></div>
         <div class="options" id="optionsBox"></div>
       </div>
     </section>
   </div>
 
-  <!-- Модальное окно: Кухонная мини-игра -->
+  <!-- ==================== РЕЖИМ ГОТОВКИ ==================== -->
   <div class="overlay hidden" id="cookOverlay">
     <div class="box">
-      <h2>НОЧНАЯ КУХНЯ // <span>ПОДАЧА</span></h2>
-      <p>Собери три шага в верном порядке: <b>Разделать</b> → <b>Приправить</b> → <b>Подать</b>.</p>
-      <div class="cook-row" id="cookRow"></div>
-      <p id="cookMsg" style="color: var(--muted); min-height: 20px;"></p>
+      <h2>НОЧНАЯ КУХНЯ // <span>СМЕНА ПОВАРОВ</span></h2>
+      <div class="kitchen-hud">
+        <span id="orderText">ЗАКАЗ: Пряная вырезка для Старейшины</span>
+        <span id="victimNoteText" style="color: var(--muted);">Источник: ночной запас</span>
+        <span id="cookTimerText" style="color: var(--crimson); font-weight: bold;">ВРЕМЯ: 35с</span>
+      </div>
+
+      <div class="kitchen-stations">
+        <div class="station-card active-station" id="stCut">
+          <div>
+            <div class="station-title">1. РАЗДЕЛКА</div>
+            <div class="station-desc">Останови нож в красной зоне (2 точных реза), чтобы не оставить лишних следов.</div>
+          </div>
+          <div class="timing-track">
+            <div class="timing-zone"></div>
+            <div class="timing-cursor" id="cutCursor"></div>
+          </div>
+          <div style="font-size:11px; color:var(--bone);" id="cutScoreText">Резы: 0 / 2</div>
+          <button class="small-btn" id="btnCutAction">Ударить ножом</button>
+        </div>
+
+        <div class="station-card" id="stCook">
+          <div>
+            <div class="station-title">2. ПЛИТА И СПЕЦИИ</div>
+            <div class="station-desc" id="spiceReqText">Подбери специю и доведи прожарку до 70–90%.</div>
+          </div>
+          <div class="spice-row" id="spiceRow">
+            <button class="spice-btn" data-spice="Перец и полынь">Перец</button>
+            <button class="spice-btn" data-spice="Красный соус">Соус</button>
+            <button class="spice-btn" data-spice="Травы и соль">Травы</button>
+          </div>
+          <div class="timing-track">
+            <div class="timing-zone" style="left:65%; width:25%;"></div>
+            <div class="timing-cursor" id="heatCursor" style="background:#ff2749;"></div>
+          </div>
+          <div style="font-size:11px; color:var(--bone);" id="heatText">Прожарка: 0% · Специя: нет</div>
+          <button class="small-btn" id="btnHeatToggle">Включить огонь</button>
+        </div>
+
+        <div class="station-card" id="stServe">
+          <div>
+            <div class="station-title">3. ПОДАЧА И УЛИКИ</div>
+            <div class="station-desc">Отправь блюдо в зал. Промахи и улики всплывут при проверке или ночью.</div>
+          </div>
+          <div style="font-size:11px; color:var(--muted);" id="serveSummary">Готовность: ждём разделку и плиту.</div>
+          <button class="opt-btn" id="btnServeDish" style="text-align:center;">Подать на стол</button>
+        </div>
+      </div>
+
+      <p id="cookStatusLine" style="color: var(--muted); min-height: 20px;"></p>
     </div>
   </div>
 
-  <!-- Модальное окно: Музыка и звук -->
+  <!-- Модалки: звук, инфо, финал -->
   <div class="overlay hidden" id="audioOverlay">
     <div class="box">
       <h2>МУЗЫКА И <span>ЗВУК</span></h2>
-      <p>Синтезированные темы пишутся в реальном времени под настроение сцены (меню, день, тревога).</p>
+      <p>Саундтрек адаптируется под пролог, дни в общине, тревогу и ночную кухню.</p>
       <div class="sound-row">
         <span>Громкость</span>
         <input type="range" id="volSlider" min="0" max="100" value="45" />
@@ -650,7 +800,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно: Инфо / Предупреждение -->
   <div class="overlay hidden" id="infoOverlay">
     <div class="box">
       <h2 id="infoTitle">ИНФО</h2>
@@ -659,20 +808,21 @@
     </div>
   </div>
 
-  <!-- Модальное окно: Концовка -->
   <div class="overlay hidden" id="endOverlay">
     <div class="box">
       <h2 id="endTitle">ФИНАЛ</h2>
       <p id="endBody"></p>
-      <button class="opt-btn" id="restartFromEndBtn">Начать новый 6-дневный цикл</button>
+      <button class="opt-btn" id="restartFromEndBtn">Начать 6-дневный цикл заново</button>
     </div>
   </div>
 
   <script>
-    // Сюда можно будет вписать пути к своим картинкам (./art/marta_smirk.png и т.д.)
-    const CUSTOM_ART = {
-      portraits: {},
-      backgrounds: {}
+    const MOOD_LABELS = {
+      sweet: "притворная кротость",
+      smirk: "циничная ухмылка",
+      cold: "холодный расчёт",
+      panic: "паранойя и взвод",
+      tired: "усталость"
     };
 
     function createCainSVG(mood = "panic", scaleClass = "") {
@@ -681,87 +831,83 @@
           ? "M66 105 Q82 110 95 99"
           : mood === "cold"
           ? "M70 106 L90 105"
+          : mood === "tired"
+          ? "M71 107 Q80 104 89 107"
           : "M72 108 Q80 99 88 108";
 
       const sweatDrop =
-        mood === "panic"
+        mood === "panic" || mood === "tired"
           ? `<path d="M104 72 C108 79, 108 85, 104 88 C100 85, 100 79, 104 72 Z" fill="#c91834"/>`
           : "";
 
       return `
-        <svg class="anim-char ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
-          <!-- Тело / рубашка / фартук -->
+        <svg class="char-anim ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
           <path d="M22 228 L34 142 L136 142 L148 228 Z" fill="#e7e2d8" stroke="#080709" stroke-width="3"/>
           <path d="M44 152 L126 152 L132 228 L38 228 Z" fill="#18151d" stroke="#080709" stroke-width="2.5"/>
           <polygon points="78,144 92,144 96,214 85,224 74,214" fill="#c91834" stroke="#080709" stroke-width="2"/>
-          <!-- Шея -->
           <rect x="70" y="114" width="30" height="32" fill="#dfd9ce" stroke="#080709" stroke-width="2.5"/>
-          <!-- Лицо -->
           <path d="M46 52 C46 24, 124 24, 124 52 C125 96, 108 124, 85 126 C62 124, 45 96, 46 52 Z" fill="#eae5db" stroke="#080709" stroke-width="3"/>
-          <!-- Растрёпанные волосы -->
           <path d="M36 62 C30 22, 62 10, 90 12 C124 15, 138 38, 130 74 L118 52 L104 82 L90 50 L70 86 L56 54 L42 84 Z" fill="#1b1820" stroke="#080709" stroke-width="2.5"/>
-          <!-- Глаза -->
           <ellipse cx="66" cy="80" rx="9" ry="5" fill="#080709"/>
           <ellipse cx="104" cy="80" rx="9" ry="5" fill="#080709"/>
           <circle cx="66" cy="80" r="2.3" fill="#c91834"/>
           <circle cx="104" cy="80" r="2.3" fill="#c91834"/>
           ${sweatDrop}
-          <!-- Рот -->
           <path d="${mouthPath}" fill="none" stroke="#080709" stroke-width="3" stroke-linecap="round"/>
-          <!-- Акцент-штрих -->
           <path d="M56 98 L65 101" stroke="#c91834" stroke-width="2.2"/>
         </svg>
       `;
     }
 
-    function createMarthaSVG(mood = "smirk", scaleClass = "alt") {
+    function createMarthaSVG(mood = "sweet", scaleClass = "alt") {
       const mouthPath =
-        mood === "cold"
+        mood === "sweet"
+          ? "M71 103 Q85 109 96 101"
+          : mood === "cold"
           ? "M70 105 L92 104"
+          : mood === "tired"
+          ? "M72 106 L90 105"
           : "M67 104 Q82 111 96 98";
 
+      const blush =
+        mood === "sweet"
+          ? `<ellipse cx="62" cy="92" rx="6" ry="3" fill="#c91834" opacity="0.35"/>`
+          : `<circle cx="108" cy="98" r="4" fill="#c91834"/>`;
+
       return `
-        <svg class="anim-char ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
-          <!-- Высокий хвост -->
+        <svg class="char-anim ${scaleClass}" viewBox="0 0 170 230" width="100%" height="100%">
           <path d="M98 34 C146 28, 158 86, 140 152 C132 120, 126 82, 102 58 Z" fill="#efeae0" stroke="#080709" stroke-width="3"/>
-          <!-- Плечи / тёмный верх + фартук -->
           <path d="M20 228 L34 142 L136 142 L150 228 Z" fill="#15131a" stroke="#efeae0" stroke-width="2.5"/>
           <path d="M48 156 L122 156 L128 228 L42 228 Z" fill="#231f2b" stroke="#c91834" stroke-width="2"/>
-          <!-- Шея -->
           <rect x="71" y="114" width="28" height="32" fill="#e8e3d8" stroke="#080709" stroke-width="2.5"/>
-          <!-- Лицо -->
           <path d="M46 50 C46 24, 124 24, 124 50 C125 94, 108 124, 85 126 C62 124, 45 94, 46 50 Z" fill="#f1ece2" stroke="#080709" stroke-width="3"/>
-          <!-- Чёлка -->
           <path d="M44 52 C56 22, 114 22, 126 52 L116 84 L100 56 L86 88 L70 54 L52 86 Z" fill="#efeae0" stroke="#080709" stroke-width="2.5"/>
-          <!-- Очки и глаза -->
           <rect x="52" y="72" width="26" height="14" fill="none" stroke="#c91834" stroke-width="2.3"/>
           <rect x="92" y="72" width="26" height="14" fill="none" stroke="#c91834" stroke-width="2.3"/>
           <line x1="78" y1="79" x2="92" y2="79" stroke="#c91834" stroke-width="2.3"/>
           <circle cx="65" cy="79" r="3.4" fill="#080709"/>
           <circle cx="105" cy="79" r="3.4" fill="#080709"/>
-          <!-- Рот -->
           <path d="${mouthPath}" fill="none" stroke="#080709" stroke-width="3" stroke-linecap="round"/>
-          <!-- Красный акцент -->
-          <circle cx="108" cy="98" r="4" fill="#c91834"/>
+          ${blush}
         </svg>
       `;
     }
 
-    // ==================== ЗВУКОВОЙ ДВИЖОК (WEB AUDIO API) ====================
+    // ==================== ЗВУКОВОЙ ДВИЖОК ====================
     const soundEngine = {
       ctx: null,
       masterGain: null,
       volume: 0.45,
       muted: false,
       currentTheme: "menu",
-      stepTimer: null,
       beat: 0,
 
       themes: {
-        menu:   { tempoMs: 420, notes: [110, 130.81, 146.83, 123.47, 110, 164.81, 146.83, 103.83], wave: "triangle" },
-        day:    { tempoMs: 360, notes: [146.83, 174.61, 196.0, 164.81, 146.83, 130.81, 146.83, 110], wave: "sine" },
-        tense:  { tempoMs: 250, notes: [92.5, 98.0, 92.5, 138.59, 92.5, 87.31, 92.5, 130.81], wave: "sawtooth" },
-        kitchen:{ tempoMs: 300, notes: [130.81, 155.56, 174.61, 155.56, 123.47, 146.83, 164.81, 130.81], wave: "triangle" }
+        menu:     { tempoMs: 420, notes: [110, 130.81, 146.83, 123.47, 110, 164.81, 146.83, 103.83], wave: "triangle" },
+        prologue: { tempoMs: 340, notes: [98.0, 116.54, 130.81, 123.47, 98.0, 146.83, 130.81, 92.5], wave: "sawtooth" },
+        day:      { tempoMs: 360, notes: [146.83, 174.61, 196.0, 164.81, 146.83, 130.81, 146.83, 110], wave: "sine" },
+        tense:    { tempoMs: 240, notes: [92.5, 98.0, 92.5, 138.59, 92.5, 87.31, 92.5, 130.81], wave: "sawtooth" },
+        kitchen:  { tempoMs: 290, notes: [130.81, 155.56, 174.61, 155.56, 123.47, 146.83, 164.81, 130.81], wave: "triangle" }
       },
 
       init() {
@@ -773,13 +919,11 @@
           this.masterGain.connect(this.ctx.destination);
           this.startLoop();
         }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
       },
 
-      setVolume(val) {
-        this.volume = val / 100;
+      setVolume(v) {
+        this.volume = v / 100;
         if (this.masterGain && !this.muted) {
           this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
         }
@@ -793,27 +937,25 @@
       },
 
       setTheme(name) {
-        if (this.themes[name]) {
-          this.currentTheme = name;
-        }
+        if (this.themes[name]) this.currentTheme = name;
       },
 
-      playClick(pitch = 520) {
+      playFx(pitch = 520, type = "square", dur = 0.065) {
         this.init();
         if (!this.ctx || this.muted) return;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = "square";
+        osc.type = type;
         osc.frequency.setValueAtTime(pitch, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(140, this.ctx.currentTime + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(80, pitch * 0.32), this.ctx.currentTime + dur);
 
-        gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.065);
+        gain.gain.setValueAtTime(0.13, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur + 0.01);
 
         osc.connect(gain);
         gain.connect(this.masterGain);
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.07);
+        osc.stop(this.ctx.currentTime + dur + 0.02);
       },
 
       playNote(freq, wave, duration) {
@@ -826,10 +968,10 @@
         osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
 
         filter.type = "lowpass";
-        filter.frequency.setValueAtTime(this.currentTheme === "tense" ? 620 : 880, this.ctx.currentTime);
+        filter.frequency.setValueAtTime(this.currentTheme === "tense" ? 600 : 860, this.ctx.currentTime);
 
         gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.14, this.ctx.currentTime + 0.02);
+        gain.gain.linearRampToValueAtTime(0.13, this.ctx.currentTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
 
         osc.connect(filter);
@@ -841,66 +983,226 @@
       },
 
       startLoop() {
-        const tickMusic = () => {
+        const tick = () => {
           const t = this.themes[this.currentTheme] || this.themes.menu;
           const note = t.notes[this.beat % t.notes.length];
           this.playNote(note, t.wave, (t.tempoMs / 1000) * 0.85);
           this.beat += 1;
-          this.stepTimer = setTimeout(tickMusic, t.tempoMs);
+          setTimeout(tick, t.tempoMs);
         };
-        tickMusic();
+        tick();
       }
     };
 
-    // ==================== ДЛИННЫЕ 6 ДНЕЙ (УТРО -> ДЕНЬ -> НОЧЬ) ====================
-    const DAYS_DATA = [
+    // ==================== СЦЕНЫ ЛОКАЦИЙ И ДВЕРИ ====================
+    const ROOM_MAP = {
+      cell: {
+        name: "КАМОРКА",
+        bg: "#100e14",
+        prop: { x: 84, y: 120, w: 136, h: 52, label: "Нары и щель у стены", info: "В щели под доской прячется заточка и окурок, затушенный в сердцах." },
+        doors: [
+          { x: 556, y: 142, w: 26, h: 76, to: "hall", spawnX: 64, spawnY: 180, label: "→ Трапезная" }
+        ]
+      },
+      hall: {
+        name: "ТРАПЕЗНАЯ",
+        bg: "#141118",
+        prop: { x: 205, y: 122, w: 190, h: 50, label: "Длинный стол «Света Истины»", info: "Белые скатерти, пустые миски поста — и тяжёлый запах жареного из-за кухни." },
+        doors: [
+          { x: 18, y: 142, w: 26, h: 76, to: "cell", spawnX: 512, spawnY: 180, label: "← Каморка" },
+          { x: 556, y: 142, w: 26, h: 76, to: "kitchen", spawnX: 64, spawnY: 180, label: "→ Кухня" }
+        ]
+      },
+      kitchen: {
+        name: "КУХНЯ",
+        bg: "#18141c",
+        prop: { x: 210, y: 110, w: 180, h: 54, label: "Разделочный стол и вытяжка", info: "Здесь дым от сигарет уходит в вытяжку, а тесак ждёт вечерней смены." },
+        doors: [
+          { x: 18, y: 142, w: 26, h: 76, to: "hall", spawnX: 512, spawnY: 180, label: "← Трапезная" },
+          { x: 260, y: 292, w: 80, h: 24, to: "cellar", spawnX: 300, spawnY: 72, label: "↓ Погреб" }
+        ]
+      },
+      cellar: {
+        name: "ПОГРЕБ",
+        bg: "#0d0b10",
+        prop: { x: 215, y: 162, w: 170, h: 52, label: "Холодный погреб с крюками", info: "Сырой камень, железные крюки и тень повара-инквизитора." },
+        doors: [
+          { x: 260, y: 18, w: 80, h: 24, to: "kitchen", spawnX: 300, spawnY: 252, label: "↑ Кухня" }
+        ]
+      }
+    };
+
+    // ==================== ПРОЛОГ ДО УБИЙСТВА ПОВАРА ====================
+    const PROLOGUE_STEPS = [
+      {
+        title: "ПРОЛОГ · АКТ I — ПОСТ НА ПУСТОЙ ПОХЛЁБКЕ",
+        objective: "ЦЕЛЬ: ПРОЙТИ ЧЕРЕЗ ДВЕРИ ИЗ КАМОРКИ НА КУХНЮ",
+        speaker: "Каин",
+        who: "cain",
+        martaMood: "sweet",
+        cainMood: "panic",
+        requireRoom: "kitchen",
+        text: "Третий день община «Свет Истины» сидит на травяном чае и водянистой похлёбке, а из-за кухонной двери каждую ночь тянет жареным. Если нас застукает повар-инквизитор — спустит с нас шкуру.",
+        choices: [
+          {
+            label: "«Хватит ныть, Каин. Через двери в трапезную и дальше на кухню — проверим, что они там жрут.»",
+            dSus: 0,
+            dBond: 8,
+            dApp: 4,
+            needRoomFirst: true,
+            afterLine: "Марта: *(ухмыляется, выдыхая дым в вытяжку)* «Святые» отцы явно не голодают. Пошли."
+          }
+        ]
+      },
+      {
+        title: "ПРОЛОГ · АКТ II — НОЧНАЯ РАЗДЕЛОЧНАЯ",
+        objective: "ЦЕЛЬ: СПУСТИТЬСЯ ЧЕРЕЗ НИЖНЮЮ ДВЕРЬ В ПОГРЕБ",
+        speaker: "Марта",
+        who: "marta",
+        martaMood: "smirk",
+        cainMood: "panic",
+        requireRoom: "cellar",
+        text: "На плите шипит жир, хотя скот здесь не резали с осени. Спустимся в погреб через нижнюю дверь — посмотрим, откуда берётся это «священное мясо».",
+        choices: [
+          {
+            label: "Толкнуть нижнюю дверь и спуститься в погреб",
+            dSus: 4,
+            dBond: 8,
+            dApp: 6,
+            needRoomFirst: true,
+            afterLine: "Каин: «Слышишь? Кто-то точит нож...»"
+          }
+        ]
+      },
+      {
+        title: "ПРОЛОГ · АКТ III — СТЫЧКА В ПОГРЕБЕ",
+        objective: "ЦЕЛЬ: ПЕРЕЖИТЬ ВСТРЕЧУ С ГЛАВНЫМ ПОВАРОМ",
+        speaker: "Главный Повар",
+        who: "cain",
+        martaMood: "cold",
+        cainMood: "panic",
+        text: "Дверь погреба глухо щёлкает за спиной. Здоровенный повар-инквизитор с тяжёлым тесаком разворачивается: «Послушники... Старейшины как раз просили свежую порцию к утру!»",
+        choices: [
+          {
+            label: "Швырнуть ему в лицо тяжёлую сковороду и сбить на железный крюк вместе с Каином",
+            dSus: 8,
+            dBond: 14,
+            dApp: 10,
+            afterLine: "Каин: «Боже... он не шевелится. Марта, мы его убили! Нас сожрут живьём!»"
+          },
+          {
+            label: "Холодно выбить тесак и перехватить дыхание, пока Каин сваливает вину на судьбу",
+            dSus: 10,
+            dBond: -6,
+            dApp: 12,
+            afterLine: "Марта: «Не визжи, как новичок. Или берём фартуки, или ложимся на стол вместо него»."
+          }
+        ]
+      },
+      {
+        title: "ПРОЛОГ · АКТ IV — НОВАЯ СМЕНА",
+        objective: "ЦЕЛЬ: НАЧАТЬ 1-Й ДЕНЬ ШЕСТИДНЕВНОГО ЦИКЛА",
+        speaker: "Марта",
+        who: "marta",
+        martaMood: "smirk",
+        cainMood: "panic",
+        text: "Ворота общины заперты на шестидневный цикл. Старейшины ждут «святое мясо» к завтраку. Мы не друзья и не святоши — просто подельники, которым нельзя облажаться.",
+        choices: [
+          {
+            label: "Надеть фартуки и заступить на 1-й день шестидневного цикла",
+            dSus: 0,
+            dBond: 6,
+            dApp: 6,
+            startMainCycle: true,
+            afterLine: "Каин: «Шесть дней... Ладно. Я придумаю отмазки, если ты будешь держать нож ровно»."
+          }
+        ]
+      }
+    ];
+
+    // ==================== ВЫБОР ЖЕРТВЫ ДНЁМ (СВЯЗКА С КУХНЕЙ И НОЧЬЮ) ====================
+    const VICTIM_POOL = [
+      {
+        id: "informant",
+        label: "Заманить скользкого доносчика у кладовой",
+        shortTag: "Жертва: доносчик",
+        orderTitle: "Пряная вырезка для Старейшины",
+        spice: "Перец и полынь",
+        clueDesc: "В кармане осталась медная бирка послушника",
+        dayReply: "Каин: «Этот стукач сам сунул нос не туда. Зато теперь никто не шепчет старейшинам на ухо».",
+        nightLine: "Марта: *(крутит медную бирку между пальцев)* «Забавно: он мечтал о „вознесении“, а стал ужином. Не забудь убрать бирку со стола»."
+      },
+      {
+        id: "overseer",
+        label: "Подставить надзирателя-нюхача после обхода",
+        shortTag: "Жертва: надзиратель",
+        orderTitle: "Жаркое под красным соусом",
+        spice: "Красный соус",
+        clueDesc: "На фартуке остался резкий запах дешёвого табака",
+        dayReply: "Марта: «Он слишком много принюхивался к нашим котлам. Пусть теперь Пророк ищет его по всей общине».",
+        nightLine: "Каин: «Мне до сих пор мерещится его взгляд... Если вечером мы накосячим с прожаркой, нас точно раскусят»."
+      },
+      {
+        id: "zealot",
+        label: "Выбрать фанатика-активиста из трапезной",
+        shortTag: "Жертва: фанатик",
+        orderTitle: "Травяное рагу «Очищение»",
+        spice: "Травы и соль",
+        clueDesc: "Слишком громкий крик при захвате у котлов",
+        dayReply: "Каин: «Он громче всех орал про чистоту поста. Ирония, мать её».",
+        nightLine: "Марта: «В зале шумели, когда мы его уводили. Если не вычистим следы — утром будут вопросы»."
+      }
+    ];
+
+    // ==================== 6 ДНЕЙ (УТРО -> ДЕНЬ/ЖЕРТВА -> КУХНЯ -> НОЧЬ) ====================
+    const SIX_DAYS = [
       {
         day: 1,
         morning: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "panic",
-          text: "Прошлый повар больше не выйдет. Шесть дней до конца закрытого цикла — и сегодня нам предстоит подать первый «священный» ужин, чтобы нас не пустили на фарш.",
-          choices: [
-            { label: "«Хватит паниковать, Каин. Наденем фартуки и возьмём кухню.» (+Связь)", dSus: 5, dBond: 15, nextLine: "Каин: Чёртова община... Ладно. Только не стой за спиной с тесаком." },
-            { label: "«Свалим всё на новичков и сыграем святош.» (+Подозрение)", dSus: 20, dBond: -10, nextLine: "Марта: Дешёвый блеф. Старейшины чуют ложь за версту." }
-          ]
-        },
-        midday: {
           speaker: "Каин",
           who: "cain",
           martaMood: "cold",
           cainMood: "panic",
-          text: "Днём в трапезной тихо, но надзиратель всё время косится на наши руки. Послушник шепчет, что в кладовой не хватает одного блюда со вчерашнего пира.",
+          text: "Первое утро после ночи в погребе. В трапезной уже шепчутся, что главный повар не вышел к утренней молитве. Как прикроем пропажу?",
           choices: [
-            { label: "Спокойно отшутиться и перевести тему на пост. (-Подозрение)", dSus: -6, dBond: 8, nextLine: "Марта: Неплохо. Пусть думает, что мы слишком глупы для заговора." },
-            { label: "Резко одёрнуть надзирателя при всех. (+Подозрение, -Связь)", dSus: 16, dBond: -8, nextLine: "Каин: Отлично... теперь он точно запишет нас в список." }
+            { label: "«Скажем, что он ушёл в глубокий пост по воле Пророка.»", dSus: 4, dBond: 10, dApp: 4, reply: "Марта: *(ухмыляется)* «Фанатики поверят любой красивой чуши, если сказать её с постным лицом»." },
+            { label: "«Просто молчим и делаем вид, что ничего не случилось.»", dSus: 14, dBond: -6, dApp: 2, reply: "Каин: «Молчать, когда все пялятся на наши руки? Шикарный план...»" }
+          ]
+        },
+        night: {
+          speaker: "Марта",
+          who: "marta",
+          martaMood: "smirk",
+          cainMood: "tired",
+          text: "Первый день позади. В каморке остались пара сухарей и остывший чай. Как тебе ощущения на новой должности?",
+          choices: [
+            { label: "«Противно, но мы справились. Держимся друг за друга.»", dSus: 0, dBond: 12, dApp: -2, reply: "Каин: «Смешно, что именно ты сейчас звучишь как голос разума»." },
+            { label: "«Скину всё на тебя, если начнут копать.»", dSus: 4, dBond: -14, dApp: 8, reply: "Марта: «Попробуй, Каин. Только помни, кто знает про твою панику в погребе»." }
           ]
         }
       },
       {
         day: 2,
         morning: {
+          speaker: "Марта",
+          who: "marta",
+          martaMood: "sweet",
+          cainMood: "cold",
+          text: "Второй день. Послушники в белых рубахах выглядят как тени, а старейшины требуют добавки. Нам нужно решить, как держать их в узде.",
+          choices: [
+            { label: "Раздать пару крох покорным, чтобы создать видимость милости.", dSus: -5, dBond: 8, dApp: 4, reply: "Каин: «Дешёвый спектакль. Но работает»." },
+            { label: "Жёстко отшить всех, кто лезет к раздаче.", dSus: 10, dBond: 4, dApp: 10, reply: "Марта: «Пусть боятся. Напуганными проще управлять»." }
+          ]
+        },
+        night: {
           speaker: "Каин",
           who: "cain",
           martaMood: "cold",
           cainMood: "smirk",
-          text: "Второй день начался с обыска в подсобке. Зато один из послушников-доносчиков сам вызвался спуститься в погреб — идеальный козёл отпущения.",
+          text: "Второй вечер закончился. Я заметил, что ты уже даже не морщишься, когда берёшь тесак.",
           choices: [
-            { label: "Подставить доносчика и замять проверку. (+Связь)", dSus: -5, dBond: 14, nextLine: "Марта: Минус один лишний рот, плюс спокойная смена." },
-            { label: "Оставить его в покое и рискнуть самим. (+Подозрение)", dSus: 14, dBond: -6, nextLine: "Каин: Благородство здесь пахнет очень плохо." }
-          ]
-        },
-        midday: {
-          speaker: "Марта",
-          who: "marta",
-          martaMood: "smirk",
-          cainMood: "cold",
-          text: "Послушники еле держатся на ногах от скудного поста, а старейшины набивают животы. Нам нужно решить, как вести себя с теми, кто пытается выслужиться.",
-          choices: [
-            { label: "Прикинуться строгими, но справедливыми поварами. (+Связь)", dSus: 4, dBond: 12, nextLine: "Каин: Смешно, что именно мы тут задаём тон." },
-            { label: "Держаться ледяно и никому не доверять. (-Связь)", dSus: 6, dBond: -12, nextLine: "Марта: Лёд трескается, если слишком долго молчать." }
+            { label: "«Это просто работа. Сделал, отмыл, забыл.»", dSus: 0, dBond: 8, dApp: 12, reply: "Марта: «Вот именно. Никакой лишней драмы»." },
+            { label: "«Не смей говорить, что мне это нравится.»", dSus: 2, dBond: -10, dApp: 2, reply: "Каин: «Ладно-ладно, не кипятись»." }
           ]
         }
       },
@@ -910,22 +1212,22 @@
           speaker: "Марта",
           who: "marta",
           martaMood: "smirk",
-          cainMood: "smirk",
-          text: "Экватор цикла. Мы уже поняли, как устроена эта кухня. Вопрос в другом: хотим просто выжить или забрать власть над столом себе?",
+          cainMood: "cold",
+          text: "Третий день — ровно середина цикла. Половину дороги мы уже прошли по лезвию.",
           choices: [
-            { label: "«Пусть боятся нас, а не Пророка.» (+Связь, +Подозрение)", dSus: 8, dBond: 18, nextLine: "Каин: Мы окончательно слетели с катушек. Мне нравится." },
-            { label: "«Только выжить и дотянуть до шестого дня.»", dSus: 4, dBond: -8, nextLine: "Марта: Скромно. Главное — не расслабляйся." }
+            { label: "«Ещё три дня — и либо сбежим, либо заберём власть.»", dSus: 4, dBond: 12, dApp: 10, reply: "Каин: «Звучит как план людей, которым уже нечего терять»." },
+            { label: "«Мне бы просто дожить до шестого утра без приключений.»", dSus: 2, dBond: -8, dApp: 0, reply: "Марта: «В этой общине „без приключений“ не бывает»." }
           ]
         },
-        midday: {
+        night: {
           speaker: "Каин",
           who: "cain",
-          martaMood: "cold",
+          martaMood: "tired",
           cainMood: "panic",
-          text: "В коридоре нашли странную записку с упоминанием старого повара. Кто-то начинает складывать пазл.",
+          text: "Ночь третьего дня. Кажется, старейшины начали перешёптываться чаще обычного.",
           choices: [
-            { label: "Незаметно уничтожить записку и сменить тему. (-Подозрение)", dSus: -10, dBond: 10, nextLine: "Марта: Бумажки горят быстро. Нервы — медленнее." },
-            { label: "Устроить разборку в трапезной. (+Подозрение)", dSus: 18, dBond: -10, nextLine: "Каин: Ты правда хочешь привлечь всё внимание сразу?!" }
+            { label: "Прикрыть Каина и разделить ночной дозор.", dSus: -4, dBond: 14, dApp: 4, reply: "Каин: «Спасибо... правда. Я бы один уже рехнулся»." },
+            { label: "Уйти в свой угол и не тратить силы на успокоение.", dSus: 3, dBond: -12, dApp: 6, reply: "Марта: «Спи, пока дают»." }
           ]
         }
       },
@@ -936,21 +1238,21 @@
           who: "cain",
           martaMood: "cold",
           cainMood: "panic",
-          text: "Четвёртый день. Пророк лично заглядывал к котлам. Если сегодня на кухне будет хоть одна осечка — нас не спасут никакие молитвы.",
+          text: "Четвёртый день. Пророк лично заглянул в трапезную и долго смотрел на нас. Нервы на пределе.",
           choices: [
-            { label: "Собраться и прикрывать друг друга до конца смены. (+Связь)", dSus: 5, dBond: 16, nextLine: "Марта: Вот так лучше. Без паники и лишних слов." },
-            { label: "Сказать, что если прижмут — каждый сам за себя. (-Связь)", dSus: 10, dBond: -22, nextLine: "Каин: Значит, на твою помощь рассчитывать не стоит." }
+            { label: "Сыграть слаженно и подхватить легенду Каина без запинки.", dSus: -4, dBond: 14, dApp: 8, reply: "Марта: «Чисто. Даже я почти поверила»." },
+            { label: "Бросить Каина под лишний взгляд старейшин ради себя.", dSus: 8, dBond: -22, dApp: 10, reply: "Каин: «Ты правда готова сдать меня в любую секунду?!»" }
           ]
         },
-        midday: {
+        night: {
           speaker: "Марта",
           who: "marta",
           martaMood: "cold",
           cainMood: "cold",
-          text: "В каморке слишком тихо. Мы оба знаем, что за эти дни изменились — и назад дороги уже нет.",
+          text: "Четвёртая ночь. В каморке пахнет дымом и холодной сталью. Всё ближе момент, когда маски спадут.",
           choices: [
-            { label: "«Мы уже в одной лодке, Каин.» (+Связь)", dSus: 3, dBond: 14, nextLine: "Каин: И дырявая она у нас на двоих." },
-            { label: "Отвернуться и молча готовиться к вечеру. (-Связь)", dSus: 6, dBond: -14, nextLine: "Марта: Молчание тоже выбор." }
+            { label: "«Мы зашли слишком далеко, чтобы сдаваться сейчас.»", dSus: 2, dBond: 10, dApp: 10, reply: "Каин: «Согласен. Обратного билета нет»." },
+            { label: "«Каждый сам за себя, если запахнет жареным.»", dSus: 4, dBond: -16, dApp: 6, reply: "Марта: «Запомнила»." }
           ]
         }
       },
@@ -961,21 +1263,21 @@
           who: "marta",
           martaMood: "smirk",
           cainMood: "smirk",
-          text: "Пятый день. До финала рукой подать, но напряжение в общине звенит. Скажи честно: ты всё ещё со мной?",
+          text: "Пятый день. Община кипит от голода, а верхушка готовится к последнему большому пиру перед закрытием цикла.",
           choices: [
-            { label: "«До конца, Марта. Вместе.» (+Связь)", dSus: 5, dBond: 18, nextLine: "Каин: До конца. Только держи нож подальше от моих рёбер." },
-            { label: "«Посмотрим, как пойдёт сегодня.» (-Связь)", dSus: 8, dBond: -16, nextLine: "Марта: Ненадёжный ответ на пятый день." }
+            { label: "Подготовить почву для побега или переворота на шестой день.", dSus: 4, dBond: 14, dApp: 12, reply: "Каин: «Наконец-то виден свет в конце этого тоннеля»." },
+            { label: "Скрыть свои истинные намерения даже от напарника.", dSus: 5, dBond: -16, dApp: 10, reply: "Марта: «Меньше знают — крепче спят»." }
           ]
         },
-        midday: {
+        night: {
           speaker: "Каин",
           who: "cain",
-          martaMood: "cold",
-          cainMood: "smirk",
-          text: "Старейшины готовятся к последнему большому приёму перед закрытием цикла. Все на взводе.",
+          martaMood: "smirk",
+          cainMood: "tired",
+          text: "Пятая ночь. Остался всего один день до развязки шестидневного цикла.",
           choices: [
-            { label: "Замести все следы заранее. (-Подозрение)", dSus: -8, dBond: 8, nextLine: "Марта: Чистота — залог долгой жизни на этой кухне." },
-            { label: "Сыграть на нервах общины. (+Подозрение)", dSus: 14, dBond: 6, nextLine: "Каин: Опасно, но чертовски бодрит." }
+            { label: "«Завтра всё решится. Выспись, насколько сможешь.»", dSus: 0, dBond: 10, dApp: 4, reply: "Марта: «Редкий здравый совет от тебя»." },
+            { label: "«Завтра кто-то не доживёт до утра.»", dSus: 4, dBond: -8, dApp: 14, reply: "Каин: «Не говори так...»" }
           ]
         }
       },
@@ -984,43 +1286,43 @@
         morning: {
           speaker: "Каин",
           who: "cain",
-          martaMood: "smirk",
+          martaMood: "cold",
           cainMood: "smirk",
-          text: "Шестой день. Последний цикл подходит к концу, и за дверью уже слышны шаги тех, кто решает судьбу этой общины.",
+          text: "Шестой день. На столе — финальный цикл подачи, а за стенами общины уже слышен ветер перемен.",
           choices: [
-            { label: "Встретить финал с холодной головой.", dSus: 4, dBond: 8, nextLine: "Марта: Погнали. Посмотрим, чей ужин окажется последним." }
+            { label: "Выйти на смену и довести шестой день до конца.", dSus: 4, dBond: 8, dApp: 8, reply: "Марта: «Погнали. Посмотрим, чей ужин окажется последним»." }
           ]
         },
-        midday: {
+        night: {
           speaker: "Марта",
           who: "marta",
           martaMood: "smirk",
           cainMood: "smirk",
-          text: "Последняя подача перед развязкой. Всё, что мы сделали за шесть дней, сейчас сойдётся в одной точке.",
+          text: "Шестая ночь подходит к концу. Всё, что мы сделали за эти шесть дней, сейчас определит наш финал.",
           choices: [
-            { label: "Перейти к финальной ночной подаче.", dSus: 4, dBond: 6, nextLine: "Каин: Дышим ровно. Время ставить точку." }
+            { label: "Встретить финал шестидневного цикла", dSus: 0, dBond: 0, dApp: 0, isEndingTrigger: true }
           ]
         }
       }
     ];
 
-    const ROOMS = {
-      kitchen: { name: "КУХНЯ", bg: "#17151c", accent: "#c91834" },
-      hall:    { name: "ТРАПЕЗНАЯ", bg: "#131117", accent: "#9f162d" },
-      cell:    { name: "КАМОРКА", bg: "#0f0e13", accent: "#c91834" }
-    };
-
-    const SAVE_KEY = "holy_meat_save_v1";
+    const SAVE_KEY = "holy_meat_v3";
 
     const state = {
-      dayIndex: 0,
-      phase: "morning", // morning | midday | nightCook
+      mode: "prologue", // prologue | main
+      prologueIdx: 0,
+      dayIdx: 0,
+      phase: "morning", // morning | victim | night
       suspicion: 15,
       bond: 50,
-      room: "kitchen",
-      marta: { x: 240, y: 225 },
-      cain: { x: 290, y: 232 },
-      keys: {}
+      appetite: 20, // принятие правил «святого мяса» и власти
+      evidence: 0,  // накопленные улики / огрехи кухни
+      selectedVictim: VICTIM_POOL[0],
+      room: "cell",
+      marta: { x: 150, y: 185 },
+      cain: { x: 112, y: 192 },
+      keys: {},
+      doorCooldown: 0
     };
 
     const el = {
@@ -1039,17 +1341,39 @@
       bondBar: document.getElementById("bondBar"),
       gameMartaCard: document.getElementById("gameMartaCard"),
       gameCainCard: document.getElementById("gameCainCard"),
+      martaMoodLabel: document.getElementById("martaMoodLabel"),
+      cainMoodLabel: document.getElementById("cainMoodLabel"),
       gameMartaLabel: document.getElementById("gameMartaLabel"),
       gameCainLabel: document.getElementById("gameCainLabel"),
       phaseTitle: document.getElementById("phaseTitle"),
+      objectiveTag: document.getElementById("objectiveTag"),
       whoSpoke: document.getElementById("whoSpoke"),
       speechText: document.getElementById("speechText"),
       optionsBox: document.getElementById("optionsBox"),
+      roomPrompt: document.getElementById("roomPrompt"),
+      inspectBtn: document.getElementById("inspectBtn"),
       quickAudioBtn: document.getElementById("quickAudioBtn"),
       canvas: document.getElementById("mapCanvas"),
+      // Кухня
       cookOverlay: document.getElementById("cookOverlay"),
-      cookRow: document.getElementById("cookRow"),
-      cookMsg: document.getElementById("cookMsg"),
+      orderText: document.getElementById("orderText"),
+      victimNoteText: document.getElementById("victimNoteText"),
+      cookTimerText: document.getElementById("cookTimerText"),
+      stCut: document.getElementById("stCut"),
+      stCook: document.getElementById("stCook"),
+      stServe: document.getElementById("stServe"),
+      cutCursor: document.getElementById("cutCursor"),
+      cutScoreText: document.getElementById("cutScoreText"),
+      btnCutAction: document.getElementById("btnCutAction"),
+      spiceReqText: document.getElementById("spiceReqText"),
+      spiceRow: document.getElementById("spiceRow"),
+      heatCursor: document.getElementById("heatCursor"),
+      heatText: document.getElementById("heatText"),
+      btnHeatToggle: document.getElementById("btnHeatToggle"),
+      serveSummary: document.getElementById("serveSummary"),
+      btnServeDish: document.getElementById("btnServeDish"),
+      cookStatusLine: document.getElementById("cookStatusLine"),
+      // Прочие модалки
       audioOverlay: document.getElementById("audioOverlay"),
       volSlider: document.getElementById("volSlider"),
       toggleMuteBtn: document.getElementById("toggleMuteBtn"),
@@ -1066,63 +1390,60 @@
 
     const ctx = el.canvas.getContext("2d");
 
-    function clamp(n, min, max) {
-      return Math.max(min, Math.min(max, n));
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
     }
 
-    function saveProgress() {
+    function saveGame() {
       localStorage.setItem(
         SAVE_KEY,
         JSON.stringify({
-          dayIndex: state.dayIndex,
+          mode: state.mode,
+          prologueIdx: state.prologueIdx,
+          dayIdx: state.dayIdx,
           phase: state.phase,
           suspicion: state.suspicion,
           bond: state.bond,
+          appetite: state.appetite,
+          evidence: state.evidence,
+          victimId: state.selectedVictim.id,
           room: state.room
         })
       );
-      refreshContinueButton();
+      refreshContinue();
     }
 
-    function refreshContinueButton() {
+    function refreshContinue() {
       el.menuContinue.disabled = !localStorage.getItem(SAVE_KEY);
     }
 
-    function loadProgress() {
+    function loadGame() {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return false;
       try {
-        const data = JSON.parse(raw);
-        state.dayIndex = clamp(data.dayIndex || 0, 0, 5);
-        state.phase = data.phase || "morning";
-        state.suspicion = clamp(data.suspicion ?? 15, 0, 100);
-        state.bond = clamp(data.bond ?? 50, 0, 100);
-        state.room = ROOMS[data.room] ? data.room : "kitchen";
+        const d = JSON.parse(raw);
+        state.mode = d.mode || "prologue";
+        state.prologueIdx = clamp(d.prologueIdx || 0, 0, PROLOGUE_STEPS.length - 1);
+        state.dayIdx = clamp(d.dayIdx || 0, 0, SIX_DAYS.length - 1);
+        state.phase = d.phase || "morning";
+        state.suspicion = clamp(d.suspicion ?? 15, 0, 100);
+        state.bond = clamp(d.bond ?? 50, 0, 100);
+        state.appetite = clamp(d.appetite ?? 20, 0, 100);
+        state.evidence = clamp(d.evidence ?? 0, 0, 100);
+        state.selectedVictim = VICTIM_POOL.find((v) => v.id === d.victimId) || VICTIM_POOL[0];
+        state.room = ROOM_MAP[d.room] ? d.room : "cell";
         return true;
       } catch {
         return false;
       }
     }
 
-    function mountMenuArt() {
-      el.menuCainSlot.innerHTML = createCainSVG("panic", "");
-      el.menuMartaSlot.innerHTML = createMarthaSVG("smirk", "alt");
-    }
-
-    function setGamePortraits(mMood, cMood, activeWho) {
-      el.gameMartaCard.innerHTML = createMarthaSVG(mMood, "");
-      el.gameCainCard.innerHTML = createCainSVG(cMood, "alt");
-
-      el.gameMartaCard.classList.toggle("speaking", activeWho === "marta");
-      el.gameCainCard.classList.toggle("speaking", activeWho === "cain");
-      el.gameMartaLabel.classList.toggle("speaking", activeWho === "marta");
-      el.gameCainLabel.classList.toggle("speaking", activeWho === "cain");
-    }
-
     function syncAudioTheme() {
       if (!el.gameScreen.classList.contains("active")) {
         soundEngine.setTheme("menu");
-      } else if (state.suspicion >= 60) {
+      } else if (state.mode === "prologue") {
+        soundEngine.setTheme("prologue");
+      } else if (state.suspicion >= 60 || state.evidence >= 35) {
         soundEngine.setTheme("tense");
       } else if (state.room === "kitchen") {
         soundEngine.setTheme("kitchen");
@@ -1134,164 +1455,417 @@
     function updateHud() {
       state.suspicion = clamp(state.suspicion, 0, 100);
       state.bond = clamp(state.bond, 0, 100);
+      state.appetite = clamp(state.appetite, 0, 100);
+      state.evidence = clamp(state.evidence, 0, 100);
+
       el.susBar.style.width = `${state.suspicion}%`;
       el.bondBar.style.width = `${state.bond}%`;
 
-      const phaseRu = state.phase === "morning" ? "УТРО" : "ДЕНЬ";
-      el.hudStatus.textContent = `ДЕНЬ ${state.dayIndex + 1}/6 · ${phaseRu} · ${ROOMS[state.room].name}`;
+      if (state.mode === "prologue") {
+        el.hudStatus.textContent = `ПРОЛОГ (${state.prologueIdx + 1}/4) · ${ROOM_MAP[state.room].name}`;
+      } else {
+        const pMap = { morning: "УТРО", victim: "ДЕНЬ · ВЫБОР", night: "НОЧЬ" };
+        el.hudStatus.textContent = `ДЕНЬ ${state.dayIdx + 1}/6 · ${pMap[state.phase]} · ${ROOM_MAP[state.room].name}`;
+      }
       syncAudioTheme();
     }
 
-    function renderPhase() {
-      const dayObj = DAYS_DATA[state.dayIndex];
-      const block = state.phase === "morning" ? dayObj.morning : dayObj.midday;
+    function setPortraits(mMood, cMood, activeWho) {
+      el.gameMartaCard.innerHTML = createMarthaSVG(mMood, "");
+      el.gameCainCard.innerHTML = createCainSVG(cMood, "alt");
+      el.martaMoodLabel.textContent = MOOD_LABELS[mMood] || mMood;
+      el.cainMoodLabel.textContent = MOOD_LABELS[cMood] || cMood;
+      el.gameMartaCard.classList.toggle("speaking", activeWho === "marta");
+      el.gameCainCard.classList.toggle("speaking", activeWho === "cain");
+      el.gameMartaLabel.classList.toggle("speaking", activeWho === "marta");
+      el.gameCainLabel.classList.toggle("speaking", activeWho === "cain");
+    }
 
+    function showReplyThenContinue(replyText, onNext) {
+      el.whoSpoke.textContent = "ПЕРЕПАЛКА";
+      el.speechText.textContent = replyText;
+      el.optionsBox.innerHTML = "";
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = "Продолжить";
+      btn.onclick = () => {
+        soundEngine.playFx(450);
+        onNext();
+      };
+      el.optionsBox.appendChild(btn);
+    }
+
+    function renderCurrentStory() {
       updateHud();
-      saveProgress();
-      setGamePortraits(block.martaMood, block.cainMood, block.who);
+      saveGame();
 
-      const phaseLabel = state.phase === "morning" ? "УТРО" : "ДЕНЬ";
-      el.phaseTitle.textContent = `ДЕНЬ ${dayObj.day} ИЗ 6 — ${phaseLabel}`;
+      if (state.mode === "prologue") {
+        const step = PROLOGUE_STEPS[state.prologueIdx];
+        setPortraits(step.martaMood, step.cainMood, step.who);
+        el.phaseTitle.textContent = step.title;
+        el.objectiveTag.textContent = step.objective;
+        el.whoSpoke.textContent = step.speaker;
+        el.speechText.textContent = step.text;
+        el.optionsBox.innerHTML = "";
+
+        step.choices.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          const locked = step.requireRoom && state.room !== step.requireRoom;
+          btn.textContent = locked
+            ? `[Сначала пройди через двери в локацию: ${ROOM_MAP[step.requireRoom].name}]`
+            : c.label;
+          btn.disabled = locked;
+          btn.onclick = () => {
+            soundEngine.playFx(560);
+            state.suspicion += c.dSus || 0;
+            state.bond += c.dBond || 0;
+            state.appetite += c.dApp || 0;
+            updateHud();
+
+            showReplyThenContinue(c.afterLine || "...", () => {
+              if (c.startMainCycle) {
+                state.mode = "main";
+                state.dayIdx = 0;
+                state.phase = "morning";
+              } else {
+                state.prologueIdx += 1;
+              }
+              renderCurrentStory();
+            });
+          };
+          el.optionsBox.appendChild(btn);
+        });
+        return;
+      }
+
+      const dayData = SIX_DAYS[state.dayIdx];
+
+      // Фаза ДЕНЬ: выбор, кого заманить/подставить для вечернего ужина
+      if (state.phase === "victim") {
+        setPortraits("smirk", "cold", "marta");
+        el.phaseTitle.textContent = `ДЕНЬ ${dayData.day} ИЗ 6 — ДЕНЬ · ВЫБОР ЖЕРТВЫ`;
+        el.objectiveTag.textContent = "ВЫБОР ОПРЕДЕЛЯЕТ ВЕЧЕРНЮЮ КУХНЮ И НОЧНОЙ РАЗГОВОР";
+        el.whoSpoke.textContent = "Марта";
+        el.speechText.textContent =
+          "Пост давит на общину, а старейшины не простят пустых тарелок. Кого выведем на вечерний расчёт сегодня?";
+        el.optionsBox.innerHTML = "";
+
+        VICTIM_POOL.forEach((v) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = `${v.label} — ${v.orderTitle}`;
+          btn.onclick = () => {
+            soundEngine.playFx(540);
+            state.selectedVictim = v;
+            state.appetite += 6;
+            state.evidence += 5;
+            updateHud();
+            showReplyThenContinue(`${v.dayReply} (${v.clueDesc})`, () => {
+              state.room = "kitchen";
+              state.marta = { x: 260, y: 205 };
+              openFullKitchenMode(v);
+            });
+          };
+          el.optionsBox.appendChild(btn);
+        });
+        return;
+      }
+
+      // Фазы УТРО и НОЧЬ
+      const block = state.phase === "morning" ? dayData.morning : dayData.night;
+      const nightText =
+        state.phase === "night" && state.selectedVictim
+          ? `${block.text} ${state.selectedVictim.nightLine}`
+          : block.text;
+
+      setPortraits(block.martaMood, block.cainMood, block.who);
+      el.phaseTitle.textContent = `ДЕНЬ ${dayData.day} ИЗ 6 — ${state.phase === "morning" ? "УТРО" : "НОЧЬ В КАМОРКЕ"}`;
+      el.objectiveTag.textContent =
+        state.phase === "morning"
+          ? "УТРО · ЗАТЕМ ДНЕВНОЙ ВЫБОР И ВЕЧЕРНЯЯ КУХНЯ"
+          : "НОЧЬ · ОТЛОЖЕННЫЕ УЛИКИ И ПРОВЕРКИ";
       el.whoSpoke.textContent = block.speaker;
-      el.speechText.textContent = block.text;
+      el.speechText.textContent = nightText;
       el.optionsBox.innerHTML = "";
 
-      block.choices.forEach((ch) => {
+      block.choices.forEach((c) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
-        btn.textContent = ch.label;
+        btn.textContent = c.label;
         btn.onclick = () => {
-          soundEngine.playClick(560);
-          state.suspicion += ch.dSus;
-          state.bond += ch.dBond;
+          soundEngine.playFx(520);
+          state.suspicion += c.dSus || 0;
+          state.bond += c.dBond || 0;
+          state.appetite += c.dApp || 0;
           updateHud();
 
           if (state.suspicion >= 100) {
-            triggerEnding(
-              "КОНЦОВКА: ГЛАВНОЕ БЛЮДО",
-              "Подозрения достигли предела. Секрет раскрыт — на следующее утро смена закрылась уже не для вас."
+            finishStory(
+              "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
+              "Подозрения достигли предела. Секрет общины раскрыт — на следующее утро за столом оказались вы."
             );
             return;
           }
 
-          el.whoSpoke.textContent = "ОТВЕТ";
-          el.speechText.textContent = ch.nextLine;
-          el.optionsBox.innerHTML = "";
+          if (c.isEndingTrigger) {
+            evaluateEnding();
+            return;
+          }
 
-          const contBtn = document.createElement("button");
-          contBtn.className = "opt-btn";
-          contBtn.textContent =
-            state.phase === "morning"
-              ? "Перейти к дневной части дня"
-              : "Наступить ночи — пойти на кухню";
-          contBtn.onclick = () => {
-            soundEngine.playClick(440);
+          showReplyThenContinue(c.reply || "...", () => {
             if (state.phase === "morning") {
-              state.phase = "midday";
-              renderPhase();
+              state.phase = "victim";
+              renderCurrentStory();
             } else {
-              openCookingModal();
+              // Отложенная проверка улик и огрехов кухни при переходе к следующему дню
+              if (state.evidence >= 30) {
+                state.suspicion += 10;
+                state.evidence = Math.max(0, state.evidence - 15);
+              }
+              if (state.suspicion >= 100) {
+                finishStory(
+                  "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
+                  "Накопленные улики и огрехи на кухне всплыли при утренней проверке. Скрываться больше негде."
+                );
+                return;
+              }
+              state.dayIdx += 1;
+              state.phase = "morning";
+              renderCurrentStory();
             }
-          };
-          el.optionsBox.appendChild(contBtn);
+          });
         };
         el.optionsBox.appendChild(btn);
       });
     }
 
-    function openCookingModal() {
+    // ==================== РЕЖИМ ГОТОВКИ ====================
+    const kitchenState = {
+      active: false,
+      timer: 35,
+      intervalId: null,
+      animId: null,
+      cutPos: 0,
+      cutDir: 1,
+      cutsDone: 0,
+      heating: false,
+      heatVal: 0,
+      selectedSpice: "",
+      requiredSpice: "Перец и полынь"
+    };
+
+    function openFullKitchenMode(victim) {
       soundEngine.setTheme("kitchen");
-      const steps = ["1. Разделать", "2. Приправить", "3. Подать"];
-      const picked = [];
-      el.cookRow.innerHTML = "";
-      el.cookMsg.textContent = "Кликни по шагам в правильном порядке.";
+      kitchenState.active = true;
+      kitchenState.timer = 35;
+      kitchenState.cutPos = 0;
+      kitchenState.cutDir = 1;
+      kitchenState.cutsDone = 0;
+      kitchenState.heating = false;
+      kitchenState.heatVal = 0;
+      kitchenState.selectedSpice = "";
+      kitchenState.requiredSpice = victim.spice;
 
-      [...steps].sort(() => Math.random() - 0.5).forEach((label) => {
-        const tile = document.createElement("div");
-        tile.className = "cook-tile";
-        tile.textContent = label;
-        tile.onclick = () => {
-          if (tile.classList.contains("done")) return;
-          soundEngine.playClick(620);
-          picked.push(label);
-          tile.classList.add("done");
+      el.orderText.textContent = `ЗАКАЗ: ${victim.orderTitle}`;
+      el.victimNoteText.textContent = victim.shortTag;
+      el.spiceReqText.textContent = `Специя: «${victim.spice}», прожарка: 70–90%.`;
+      el.cutScoreText.textContent = "Резы: 0 / 2";
+      el.heatText.textContent = "Прожарка: 0% · Специя: нет";
+      el.btnHeatToggle.textContent = "Включить огонь";
+      el.serveSummary.textContent = "Сделай два точных реза, выбери специю и прожарь до 70–90%.";
+      el.cookStatusLine.textContent = "";
+      el.stCut.classList.add("active-station");
+      el.stCook.classList.remove("active-station");
+      el.stServe.classList.remove("active-station");
 
-          if (picked.length === 3) {
-            const ok =
-              picked[0].startsWith("1.") &&
-              picked[1].startsWith("2.") &&
-              picked[2].startsWith("3.");
-            if (ok) {
-              state.suspicion -= 6;
-              el.cookMsg.textContent = "Подача прошла чисто. Подозрение снизилось.";
-            } else {
-              state.suspicion += 12;
-              el.cookMsg.textContent = "Спешка на кухне оставила следы (+Подозрение).";
-            }
-            updateHud();
-
-            setTimeout(() => {
-              el.cookOverlay.classList.add("hidden");
-              if (state.dayIndex < DAYS_DATA.length - 1) {
-                state.dayIndex += 1;
-                state.phase = "morning";
-                renderPhase();
-              } else {
-                decideFinalEnding();
-              }
-            }, 900);
-          }
-        };
-        el.cookRow.appendChild(tile);
-      });
-
+      document.querySelectorAll(".spice-btn").forEach((b) => b.classList.remove("selected"));
       el.cookOverlay.classList.remove("hidden");
+
+      clearInterval(kitchenState.intervalId);
+      kitchenState.intervalId = setInterval(() => {
+        if (!kitchenState.active) return;
+        kitchenState.timer -= 1;
+        el.cookTimerText.textContent = `ВРЕМЯ: ${kitchenState.timer}с`;
+        if (kitchenState.timer <= 0) {
+          completeKitchenShift(false, "Время смены вышло — блюдо задержалось, улики не убраны.");
+        }
+      }, 1000);
+
+      const stepKitchen = () => {
+        if (!kitchenState.active) return;
+        if (kitchenState.cutsDone < 2) {
+          kitchenState.cutPos += kitchenState.cutDir * 2.15;
+          if (kitchenState.cutPos >= 98) {
+            kitchenState.cutPos = 98;
+            kitchenState.cutDir = -1;
+          } else if (kitchenState.cutPos <= 0) {
+            kitchenState.cutPos = 0;
+            kitchenState.cutDir = 1;
+          }
+          el.cutCursor.style.left = `${kitchenState.cutPos}%`;
+        }
+
+        if (kitchenState.heating) {
+          kitchenState.heatVal = Math.min(100, kitchenState.heatVal + 0.56);
+          el.heatCursor.style.left = `${kitchenState.heatVal}%`;
+          el.heatText.textContent = `Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice || "нет"}`;
+          refreshServeCard();
+        }
+
+        kitchenState.animId = requestAnimationFrame(stepKitchen);
+      };
+      cancelAnimationFrame(kitchenState.animId);
+      kitchenState.animId = requestAnimationFrame(stepKitchen);
     }
 
-    function decideFinalEnding() {
-      if (state.suspicion >= 80) {
-        triggerEnding(
-          "КОНЦОВКА: ГЛАВНОЕ БЛЮДО",
-          "Шесть дней прошли в шаге от провала. Руководство не оставило шансов — сегодня на столе оказались вы."
+    function refreshServeCard() {
+      const ok =
+        kitchenState.cutsDone >= 2 &&
+        kitchenState.heatVal >= 70 &&
+        kitchenState.heatVal <= 90 &&
+        kitchenState.selectedSpice === kitchenState.requiredSpice;
+      if (ok) {
+        el.stServe.classList.add("active-station");
+        el.serveSummary.textContent = "Блюдо готово к подаче: чистый рез, нужная специя и прожарка.";
+      } else {
+        el.serveSummary.textContent = `Резы: ${kitchenState.cutsDone}/2 · Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice || "нет"}`;
+      }
+    }
+
+    el.btnCutAction.onclick = () => {
+      if (!kitchenState.active || kitchenState.cutsDone >= 2) return;
+      if (kitchenState.cutPos >= 34 && kitchenState.cutPos <= 66) {
+        soundEngine.playFx(720, "triangle", 0.08);
+        kitchenState.cutsDone += 1;
+        el.cutScoreText.textContent = `Резы: ${kitchenState.cutsDone} / 2`;
+        el.cookStatusLine.textContent = "Точный рез.";
+        if (kitchenState.cutsDone >= 2) {
+          el.stCut.classList.remove("active-station");
+          el.stCook.classList.add("active-station");
+        }
+      } else {
+        soundEngine.playFx(180, "sawtooth", 0.12);
+        state.evidence += 8;
+        el.cookStatusLine.textContent = "Нож соскользнул — на столе остался лишний след.";
+      }
+      refreshServeCard();
+    };
+
+    document.querySelectorAll(".spice-btn").forEach((btn) => {
+      btn.onclick = () => {
+        soundEngine.playFx(600);
+        document.querySelectorAll(".spice-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        kitchenState.selectedSpice = btn.dataset.spice;
+        el.heatText.textContent = `Прожарка: ${Math.round(kitchenState.heatVal)}% · Специя: ${kitchenState.selectedSpice}`;
+        refreshServeCard();
+      };
+    });
+
+    el.btnHeatToggle.onclick = () => {
+      soundEngine.playFx(480);
+      kitchenState.heating = !kitchenState.heating;
+      el.btnHeatToggle.textContent = kitchenState.heating ? "Снять с огня" : "Включить огонь";
+      refreshServeCard();
+    };
+
+    el.btnServeDish.onclick = () => {
+      if (!kitchenState.active) return;
+      const ok =
+        kitchenState.cutsDone >= 2 &&
+        kitchenState.heatVal >= 70 &&
+        kitchenState.heatVal <= 90 &&
+        kitchenState.selectedSpice === kitchenState.requiredSpice;
+
+      if (ok) {
+        completeKitchenShift(true, "Ужин отправлен в зал. Старейшины не заметили подвоха.");
+      } else {
+        completeKitchenShift(false, "Блюдо ушло в зал с огрехами — проверь ночную сцену и следи за подозрением.");
+      }
+    };
+
+    function completeKitchenShift(success, msg) {
+      kitchenState.active = false;
+      kitchenState.heating = false;
+      clearInterval(kitchenState.intervalId);
+      cancelAnimationFrame(kitchenState.animId);
+
+      if (success) {
+        soundEngine.playFx(760, "triangle", 0.14);
+        state.suspicion -= 6;
+        state.evidence = Math.max(0, state.evidence - 8);
+        state.bond += 5;
+      } else {
+        soundEngine.playFx(160, "sawtooth", 0.18);
+        state.evidence += 14;
+        state.suspicion += 6;
+      }
+      updateHud();
+      el.cookStatusLine.textContent = msg;
+
+      setTimeout(() => {
+        el.cookOverlay.classList.add("hidden");
+        if (state.suspicion >= 100) {
+          finishStory(
+            "КОНЦОВКА: РАЗДЕЛОЧНЫЙ СТОЛ",
+            "Подозрения достигли предела. Скрыться больше не удалось."
+          );
+        } else {
+          state.phase = "night";
+          renderCurrentStory();
+        }
+      }, 1000);
+    }
+
+    // ==================== ЧЕТЫРЕ КОНЦОВКИ ====================
+    function evaluateEnding() {
+      if (state.suspicion >= 75 || state.evidence >= 45) {
+        finishStory(
+          "КОНЦОВКА IV: РАЗДЕЛОЧНЫЙ СТОЛ",
+          "Улики и промахи сложились в единую картину. Старейшины и Пророк закрыли двери — в седьмое утро на столе оказались вы."
         );
       } else if (state.bond < 35) {
-        triggerEnding(
-          "КОНЦОВКА: ТАЙНАЯ ВЕЧЕРЯ",
-          "Связь между Мартой и Каином разорвалась в последнюю ночь, когда делить тайну стало слишком опасно."
+        finishStory(
+          "КОНЦОВКА III: ТАЙНАЯ ВЕЧЕРЯ",
+          "Доверие между Мартой и Каином лопнуло в шаге от финала. В последнюю ночь делить тайну стало смертельно опасно — один предал другого."
         );
-      } else if (state.bond >= 70 && state.suspicion < 55) {
-        triggerEnding(
-          "КОНЦОВКА: НОВЫЕ ПАСТЫРИ",
-          "Вы переиграли общину изнутри. Старейшины сломлены, а «святое мясо» теперь подаётся по вашим правилам."
+      } else if (state.appetite >= 65 && state.bond >= 55) {
+        finishStory(
+          "КОНЦОВКА II: НОВЫЕ ПАСТЫРИ",
+          "Вы приняли правила «святого мяса» и переиграли общину изнутри. Верхушка пала, а Марта и Каин заняли их место за главным столом."
         );
       } else {
-        triggerEnding(
-          "КОНЦОВКА: ПОБЕГ НА РАССВЕТЕ",
-          "Шесть дней позади. Вы пережили смену, вышли за пределы общины и забрали тайну с собой."
+        finishStory(
+          "КОНЦОВКА I: ПОБЕГ И ПОДЖОГ",
+          "Шесть дней прошли на лезвии ножа. Вы не дали общине сломить себя до конца, оставили за спиной огонь и ушли прочь."
         );
       }
     }
 
-    function triggerEnding(title, body) {
+    function finishStory(title, text) {
       localStorage.removeItem(SAVE_KEY);
-      refreshContinueButton();
+      refreshContinue();
       el.endTitle.textContent = title;
-      el.endBody.textContent = body;
+      el.endBody.textContent = text;
       el.endOverlay.classList.remove("hidden");
     }
 
-    function drawPixelRunner(x, y, mainColor, accentColor, label) {
-      ctx.fillStyle = "rgba(0,0,0,0.5)";
-      ctx.fillRect(x - 10, y + 14, 20, 5);
+    // ==================== ПЛОТНЫЕ СЦЕНЫ ЛОКАЦИЙ И ДВИЖЕНИЕ ====================
+    function drawRunner(x, y, coatColor, tieColor, tag) {
+      ctx.fillStyle = "rgba(0,0,0,0.6)";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 14, 12, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-      ctx.fillStyle = "#2b2636";
+      ctx.fillStyle = "#241f2e";
       ctx.fillRect(x - 6, y + 6, 4, 9);
       ctx.fillRect(x + 2, y + 6, 4, 9);
 
-      ctx.fillStyle = mainColor;
+      ctx.fillStyle = coatColor;
       ctx.fillRect(x - 8, y - 5, 16, 12);
 
-      ctx.fillStyle = accentColor;
+      ctx.fillStyle = tieColor;
       ctx.fillRect(x - 2, y - 4, 4, 8);
 
       ctx.fillStyle = "#efeae0";
@@ -1299,186 +1873,236 @@
 
       ctx.fillStyle = "#efeae0";
       ctx.font = "10px Courier New";
-      ctx.fillText(label, x - 3, y - 21);
+      ctx.fillText(tag, x - 3, y - 21);
     }
 
-    function drawMapCanvas() {
-      const r = ROOMS[state.room];
+    function renderSceneCanvas() {
+      const r = ROOM_MAP[state.room];
       ctx.fillStyle = r.bg;
       ctx.fillRect(0, 0, el.canvas.width, el.canvas.height);
 
-      ctx.strokeStyle = "rgba(239, 234, 224, 0.045)";
-      for (let x = 0; x < el.canvas.width; x += 32) {
+      // Верхняя стена и окна/крюки/свечи
+      ctx.fillStyle = "#0b0a0e";
+      ctx.fillRect(0, 0, el.canvas.width, 86);
+      ctx.strokeStyle = "#2d2638";
+      ctx.beginPath();
+      ctx.moveTo(0, 86);
+      ctx.lineTo(el.canvas.width, 86);
+      ctx.stroke();
+
+      // Декоративные свечи / акценты
+      [130, 300, 470].forEach((cx) => {
+        ctx.fillStyle = "#efeae0";
+        ctx.fillRect(cx - 2, 54, 4, 16);
+        ctx.fillStyle = "#c91834";
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, el.canvas.height);
-        ctx.stroke();
-      }
-      for (let y = 0; y < el.canvas.height; y += 32) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(el.canvas.width, y);
-        ctx.stroke();
-      }
+        ctx.arc(cx, 49, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
       // Центральный объект комнаты
-      ctx.fillStyle = "#201c28";
-      ctx.fillRect(195, 108, 200, 52);
-      ctx.strokeStyle = r.accent;
-      ctx.strokeRect(195, 108, 200, 52);
+      ctx.fillStyle = "#1d1924";
+      ctx.fillRect(r.prop.x, r.prop.y, r.prop.w, r.prop.h);
+      ctx.strokeStyle = "#c91834";
+      ctx.strokeRect(r.prop.x, r.prop.y, r.prop.w, r.prop.h);
 
-      ctx.fillStyle = "#c91834";
-      ctx.fillRect(284, 126, 22, 14);
-
-      ctx.fillStyle = "#9e97a3";
+      ctx.fillStyle = "#efeae0";
       ctx.font = "11px Courier New";
-      ctx.fillText(`[ ${r.name} ]`, 16, 20);
+      ctx.fillText(r.prop.label, r.prop.x + 10, r.prop.y + 30);
 
-      drawPixelRunner(state.marta.x, state.marta.y, "#17141d", "#c91834", "М");
-      drawPixelRunner(state.cain.x, state.cain.y, "#e7e2d8", "#c91834", "К");
+      // Двери между комнатами
+      r.doors.forEach((d) => {
+        ctx.fillStyle = "rgba(201, 24, 52, 0.28)";
+        ctx.fillRect(d.x, d.y, d.w, d.h);
+        ctx.strokeStyle = "#ff2749";
+        ctx.strokeRect(d.x, d.y, d.w, d.h);
+
+        ctx.fillStyle = "#efeae0";
+        ctx.font = "11px Courier New";
+        const lx = d.x > 480 ? d.x - 102 : d.x + d.w + 8;
+        const ly = d.y + d.h / 2 + 4;
+        ctx.fillText(d.label, clamp(lx, 24, el.canvas.width - 130), clamp(ly, 34, el.canvas.height - 20));
+      });
+
+      ctx.fillStyle = "#9f97a6";
+      ctx.font = "11px Courier New";
+      ctx.fillText(`[ ${r.name} ]`, 22, 24);
+
+      drawRunner(state.marta.x, state.marta.y, "#17141d", "#c91834", "М");
+      drawRunner(state.cain.x, state.cain.y, "#e7e2d8", "#c91834", "К");
     }
 
-    function gameLoop() {
-      const spd = 3.2;
+    function checkDoors() {
+      if (state.doorCooldown > 0) {
+        state.doorCooldown -= 1;
+        return;
+      }
+      const r = ROOM_MAP[state.room];
+      for (const d of r.doors) {
+        const hitX = state.marta.x + 10 > d.x && state.marta.x - 10 < d.x + d.w;
+        const hitY = state.marta.y + 14 > d.y && state.marta.y - 14 < d.y + d.h;
+        if (hitX && hitY) {
+          soundEngine.playFx(410, "triangle", 0.09);
+          state.room = d.to;
+          state.marta.x = d.spawnX;
+          state.marta.y = d.spawnY;
+          state.cain.x = d.spawnX - 28;
+          state.cain.y = d.spawnY + 6;
+          state.doorCooldown = 28;
+          el.roomPrompt.textContent = `Комната: ${ROOM_MAP[state.room].name} · Нажми E для осмотра`;
+          renderCurrentStory();
+          break;
+        }
+      }
+    }
+
+    function inspectRoom() {
+      const r = ROOM_MAP[state.room];
+      soundEngine.playFx(520);
+      el.roomPrompt.textContent = `${r.prop.label}: ${r.prop.info}`;
+    }
+
+    function loop() {
+      const spd = 3.3;
       if (state.keys["KeyW"] || state.keys["ArrowUp"]) state.marta.y -= spd;
       if (state.keys["KeyS"] || state.keys["ArrowDown"]) state.marta.y += spd;
       if (state.keys["KeyA"] || state.keys["ArrowLeft"]) state.marta.x -= spd;
       if (state.keys["KeyD"] || state.keys["ArrowRight"]) state.marta.x += spd;
 
       state.marta.x = clamp(state.marta.x, 24, el.canvas.width - 24);
-      state.marta.y = clamp(state.marta.y, 175, el.canvas.height - 22);
+      state.marta.y = clamp(state.marta.y, 95, el.canvas.height - 24);
 
-      state.cain.x += (state.marta.x - 42 - state.cain.x) * 0.065;
-      state.cain.y += (state.marta.y + 4 - state.cain.y) * 0.065;
+      state.cain.x += (state.marta.x - 38 - state.cain.x) * 0.07;
+      state.cain.y += (state.marta.y + 5 - state.cain.y) * 0.07;
 
-      drawMapCanvas();
-      requestAnimationFrame(gameLoop);
+      checkDoors();
+      renderSceneCanvas();
+      requestAnimationFrame(loop);
     }
 
-    function showGameScreen() {
+    function enterGame() {
       el.titleScreen.classList.remove("active");
       el.gameScreen.classList.add("active");
-      renderPhase();
+      renderCurrentStory();
     }
 
-    function showTitleScreen() {
+    function enterTitle() {
       el.gameScreen.classList.remove("active");
       el.titleScreen.classList.add("active");
       syncAudioTheme();
     }
 
-    // События меню
+    // Меню и события
+    el.menuCainSlot.innerHTML = createCainSVG("panic", "");
+    el.menuMartaSlot.innerHTML = createMarthaSVG("smirk", "alt");
+
     el.menuNewGame.onclick = () => {
-      soundEngine.playClick(600);
-      state.dayIndex = 0;
+      soundEngine.playFx(600);
+      state.mode = "prologue";
+      state.prologueIdx = 0;
+      state.dayIdx = 0;
       state.phase = "morning";
       state.suspicion = 15;
       state.bond = 50;
-      state.room = "kitchen";
-      showGameScreen();
+      state.appetite = 20;
+      state.evidence = 0;
+      state.selectedVictim = VICTIM_POOL[0];
+      state.room = "cell";
+      state.marta = { x: 150, y: 185 };
+      state.cain = { x: 112, y: 192 };
+      enterGame();
     };
 
     el.menuContinue.onclick = () => {
-      soundEngine.playClick(580);
-      if (loadProgress()) {
-        showGameScreen();
-      }
+      soundEngine.playFx(580);
+      if (loadGame()) enterGame();
     };
 
     el.menuAudio.onclick = () => {
-      soundEngine.playClick(500);
+      soundEngine.playFx(500);
       el.audioOverlay.classList.remove("hidden");
     };
 
     el.closeAudioBtn.onclick = () => {
-      soundEngine.playClick(420);
+      soundEngine.playFx(420);
       el.audioOverlay.classList.add("hidden");
     };
 
-    el.volSlider.oninput = (e) => {
-      soundEngine.setVolume(Number(e.target.value));
-    };
+    el.volSlider.oninput = (e) => soundEngine.setVolume(Number(e.target.value));
 
-    function syncMuteUi() {
-      const label = soundEngine.muted ? "Выключено" : "Включено";
-      el.toggleMuteBtn.textContent = label;
+    function updateMuteLabels() {
+      el.toggleMuteBtn.textContent = soundEngine.muted ? "Выключено" : "Включено";
       el.quickAudioBtn.textContent = soundEngine.muted ? "Звук: ВЫКЛ" : "Звук: ВКЛ";
     }
 
     el.toggleMuteBtn.onclick = () => {
       soundEngine.init();
       soundEngine.setMuted(!soundEngine.muted);
-      syncMuteUi();
+      updateMuteLabels();
     };
 
     el.quickAudioBtn.onclick = () => {
       soundEngine.init();
       soundEngine.setMuted(!soundEngine.muted);
-      syncMuteUi();
+      updateMuteLabels();
     };
 
     el.menuAbout.onclick = () => {
-      soundEngine.playClick(500);
+      soundEngine.playFx(500);
       el.infoTitle.innerHTML = `О ПРОЕКТЕ // <span>СВЯТОЕ МЯСО</span>`;
       el.infoBody.textContent =
-        "Инди-игра о шести днях Марты и Каина внутри закрытой общины. Каждый день состоит из утреннего и дневного выбора плюс ночной подачи на кухне.";
+        "Психологический триллер о шестидневном цикле в общине «Свет Истины»: ночной пролог до убийства повара, выбор жертвы днём, смена на кухне, ночные перепалки Марты и Каина и четыре финала.";
       el.infoOverlay.classList.remove("hidden");
     };
 
     el.menuWarning.onclick = () => {
-      soundEngine.playClick(500);
-      el.infoTitle.innerHTML = `ПРЕДУПРЕЖДЕНИЕ // <span>18+ / ТЕМЫ</span>`;
+      soundEngine.playFx(500);
+      el.infoTitle.innerHTML = `ПРЕДУПРЕЖДЕНИЕ // <span>ТЕМЫ</span>`;
       el.infoBody.textContent =
-        "Проект затрагивает мрачные темы, насилие, культ, моральное разложение и резкий тон диалогов.";
+        "Мрачный сеттинг, культ, насилие, моральное разложение, резкий тон диалогов и тревожный звук.";
       el.infoOverlay.classList.remove("hidden");
     };
 
     el.closeInfoBtn.onclick = () => {
-      soundEngine.playClick(420);
+      soundEngine.playFx(420);
       el.infoOverlay.classList.add("hidden");
     };
 
     el.backToMenuBtn.onclick = () => {
-      soundEngine.playClick(400);
-      showTitleScreen();
+      soundEngine.playFx(400);
+      enterTitle();
     };
+
+    el.inspectBtn.onclick = inspectRoom;
 
     el.restartFromEndBtn.onclick = () => {
-      soundEngine.playClick(600);
+      soundEngine.playFx(600);
       el.endOverlay.classList.add("hidden");
-      state.dayIndex = 0;
-      state.phase = "morning";
-      state.suspicion = 15;
-      state.bond = 50;
-      state.room = "kitchen";
-      renderPhase();
+      el.menuNewGame.click();
     };
 
-    document.querySelectorAll(".small-btn[data-room]").forEach((btn) => {
-      btn.onclick = () => {
-        soundEngine.playClick(480);
-        document.querySelectorAll(".small-btn[data-room]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.room = btn.dataset.room;
-        updateHud();
-      };
+    window.addEventListener("keydown", (e) => {
+      state.keys[e.code] = true;
+      if (e.code === "KeyE" && el.gameScreen.classList.contains("active")) {
+        inspectRoom();
+      }
     });
 
-    window.addEventListener("keydown", (e) => { state.keys[e.code] = true; });
-    window.addEventListener("keyup", (e) => { state.keys[e.code] = false; });
+    window.addEventListener("keyup", (e) => {
+      state.keys[e.code] = false;
+    });
 
     el.canvas.addEventListener("click", (e) => {
       const rect = el.canvas.getBoundingClientRect();
       const sx = el.canvas.width / rect.width;
       const sy = el.canvas.height / rect.height;
       state.marta.x = clamp((e.clientX - rect.left) * sx, 24, el.canvas.width - 24);
-      state.marta.y = clamp((e.clientY - rect.top) * sy, 175, el.canvas.height - 22);
+      state.marta.y = clamp((e.clientY - rect.top) * sy, 95, el.canvas.height - 24);
     });
 
-    mountMenuArt();
-    refreshContinueButton();
-    syncMuteUi();
-    gameLoop();
+    refreshContinue();
+    updateMuteLabels();
+    loop();
   </script>
 </body>
 </html>
